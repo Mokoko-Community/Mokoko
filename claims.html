@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Land Claims · Server Name Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <div class="logo-mark">S</div>
+    <div class="brand-text">
+      <div class="brand-name">Server Name</div>
+      <div class="brand-sub">Documentation</div>
+    </div>
+  </a>
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="searchInput" placeholder="Search this page…" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar">
+<div class="navgroup"><div class="navgroup-title">Getting Started</div>
+<a class="navlink" href="index.html">Welcome</a>
+<a class="navlink" href="joining.html">Joining the Server</a>
+<a class="navlink" href="rules.html">Server Rules</a>
+</div>
+<div class="navgroup"><div class="navgroup-title">Gameplay</div>
+<a class="navlink" href="survival.html">Survival Basics</a>
+<a class="navlink" href="economy.html">Economy & Shops</a>
+<a class="navlink" href="claims.html">Land Claims</a>
+</div>
+<div class="navgroup"><div class="navgroup-title">Community</div>
+<a class="navlink" href="ranks.html">Ranks & Perks</a>
+<a class="navlink" href="events.html">Events</a>
+<a class="navlink" href="faq.html">FAQ</a>
+</div>
+  </nav>
+
+  <main id="mainContent">
+    <div class="eyebrow">Gameplay</div>
+    <h1>Land Claims</h1>
+    <p class="lede">Claiming protects your builds from griefing and unwanted edits by other players.</p>
+
+<h2>Making a claim</h2>
+<p>Hold a golden shovel and left-click one corner of the area, then right-click the opposite corner. Run <code class="inline">/claim</code> to confirm.</p>
+<h2>Managing trust</h2>
+<table>
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td><code class="inline">/trust &lt;player&gt;</code></td><td>Allow a player to build in your claim</td></tr>
+  <tr><td><code class="inline">/untrust &lt;player&gt;</code></td><td>Revoke their access</td></tr>
+  <tr><td><code class="inline">/claimlist</code></td><td>View all your claims</td></tr>
+</table>
+
+    <div class="pagenav"><a href="economy.html">Back<span>← Economy &amp; Shops</span></a><a class="next" href="ranks.html">Next<span>Ranks &amp; Perks →</span></a></div>
+  </main>
+
+  <aside class="toc" id="tocPanel"></aside>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
