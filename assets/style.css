@@ -62,8 +62,8 @@ code,.mono{font-family:"JetBrains Mono",monospace;}
 .menu-btn.active svg{transform:rotate(90deg);}
 
 .shell{display:flex; max-width:1280px; margin:0 auto;}
-nav.sidebar{width:250px; flex:none; padding:24px 14px 60px; position:sticky; top:64px; align-self:flex-start; height:calc(100vh - 64px); overflow-y:auto; overflow-x:hidden; transition:width .22s ease, padding .22s ease, opacity .18s ease; opacity:1;}
-body.sidebar-collapsed nav.sidebar{width:0; padding-left:0; padding-right:0; opacity:0;}
+nav.sidebar{width:250px; min-width:0; flex:none; padding:24px 14px 60px; position:sticky; top:64px; align-self:flex-start; height:calc(100vh - 64px); overflow-y:auto; overflow-x:hidden; transition:width .22s ease, padding .22s ease, opacity .18s ease; opacity:1;}
+body.sidebar-collapsed nav.sidebar{width:0 !important; min-width:0; padding-left:0; padding-right:0; border-right:none; opacity:0;}
 .navgroup{margin-bottom:6px; white-space:nowrap;}
 .navgroup-title{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding:10px 10px 6px; font-weight:600;}
 .navlink{display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:7px; font-size:13.8px; color:var(--muted); border-left:2px solid transparent; margin-left:2px; transition:background .15s ease, color .15s ease, transform .15s ease;}
