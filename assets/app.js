@@ -10,8 +10,18 @@
 
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
-  menuBtn.addEventListener('click', function(){ sidebar.classList.toggle('open'); });
-  sidebar.addEventListener('click', function(e){ if(e.target.tagName === 'A') sidebar.classList.remove('open'); });
+  function isMobile(){ return window.matchMedia('(max-width:760px)').matches; }
+  menuBtn.addEventListener('click', function(){
+    menuBtn.classList.toggle('active');
+    if(isMobile()){ sidebar.classList.toggle('open'); }
+    else { document.body.classList.toggle('sidebar-collapsed'); }
+  });
+  sidebar.addEventListener('click', function(e){
+    if(e.target.closest('a')){
+      sidebar.classList.remove('open');
+      menuBtn.classList.remove('active');
+    }
+  });
 
   // Mark active nav link by current filename
   var here = location.pathname.split('/').pop() || 'index.html';
