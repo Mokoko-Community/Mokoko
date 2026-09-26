@@ -26,29 +26,15 @@
     }
   });
 
-  // Mark active nav link by current filename
-  var here = location.pathname.split('/').pop() || 'index.html';
+  // Mark active nav link by current filename (works with or without .html / trailing slash)
+  function normalize(seg){
+    return (seg || '').toLowerCase().replace(/\.html$/, '').replace(/\/$/, '') || 'index';
+  }
+  var here = normalize(location.pathname.split('/').pop());
   document.querySelectorAll('.navlink').forEach(function(l){
-    var href = l.getAttribute('href');
+    var href = normalize(l.getAttribute('href'));
     if(href === here) l.classList.add('active');
   });
-
-  // Build "On this page" from this page's own headings
-  var tocPanel = document.getElementById('tocPanel');
-  if(tocPanel){
-    var title = document.createElement('div');
-    title.className = 'toc-title';
-    title.textContent = 'On this page';
-    tocPanel.appendChild(title);
-    document.querySelectorAll('main h2, main h3').forEach(function(h){
-      if(!h.id){ h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
-      var a = document.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = h.textContent;
-      if(h.tagName === 'H3') a.className = 'sub';
-      tocPanel.appendChild(a);
-    });
-  }
 
   // In-page search: filter/highlight this page's content only
   var searchInput = document.getElementById('searchInput');
