@@ -10,7 +10,10 @@
 
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
-  function isMobile(){ return window.matchMedia('(max-width:760px)').matches; }
+  function isMobile(){
+    try { return window.matchMedia('(max-width:760px)').matches; }
+    catch(e){ return window.innerWidth <= 760; }
+  }
   menuBtn.addEventListener('click', function(){
     menuBtn.classList.toggle('active');
     if(isMobile()){ sidebar.classList.toggle('open'); }
