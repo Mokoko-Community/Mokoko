@@ -1,19 +1,19 @@
 :root{
-  --bg:#F6F4EF; --surface:#FFFFFF; --surface-2:#EFEBE2; --border:#E1DBCC;
-  --text:#1C1B18; --muted:#6B6659; --accent:#3E6B4F; --accent-soft:#E4EEE6;
-  --code-bg:#EFEBE2; --shadow:rgba(28,27,24,0.06);
+  --bg:#FAF9F6; --surface:#FFFFFF; --surface-2:#F0EEE6; --border:#E2DFD4;
+  --text:#181818; --muted:#767467; --accent:#2E4DFF; --accent-soft:#E8ECFF;
+  --code-bg:#F0EEE6; --shadow:rgba(24,24,24,0.08); --logo-filter:none;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#15171A; --surface:#1B1E22; --surface-2:#20242A; --border:#2B3038;
-    --text:#E8E9EA; --muted:#8B9198; --accent:#6FBF8B; --accent-soft:#1E2B22;
-    --code-bg:#20242A; --shadow:rgba(0,0,0,0.3);
+    --bg:#18191C; --surface:#212226; --surface-2:#2A2B30; --border:#37383E;
+    --text:#F1F0EC; --muted:#9C9A93; --accent:#7C93FF; --accent-soft:#242A4A;
+    --code-bg:#2A2B30; --shadow:rgba(0,0,0,0.35); --logo-filter:invert(1);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#15171A; --surface:#1B1E22; --surface-2:#20242A; --border:#2B3038;
-  --text:#E8E9EA; --muted:#8B9198; --accent:#6FBF8B; --accent-soft:#1E2B22;
-  --code-bg:#20242A; --shadow:rgba(0,0,0,0.3);
+  --bg:#18191C; --surface:#212226; --surface-2:#2A2B30; --border:#37383E;
+  --text:#F1F0EC; --muted:#9C9A93; --accent:#7C93FF; --accent-soft:#242A4A;
+  --code-bg:#2A2B30; --shadow:rgba(0,0,0,0.35); --logo-filter:invert(1);
 }
 *{box-sizing:border-box;}
 html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));}
@@ -34,11 +34,13 @@ code,.mono{font-family:"JetBrains Mono",monospace;}
 }
 .brand{display:flex; align-items:center; gap:10px; min-width:0;}
 .logo-mark{
-  width:32px; height:32px; border-radius:8px; flex:none;
-  background:linear-gradient(155deg, var(--accent), #274A36);
+  width:38px; height:38px; border-radius:9px; flex:none;
+  background:var(--surface); border:1.5px solid var(--text);
   display:flex; align-items:center; justify-content:center;
-  color:#fff; font-weight:700; font-size:15px; font-family:"Space Grotesk",sans-serif;
+  transform:rotate(-4deg); transition:transform .2s ease;
 }
+.brand:hover .logo-mark{transform:rotate(2deg);}
+.logo-mark img{height:16px; width:auto; display:block; filter:var(--logo-filter);}
 .brand-name{font-size:16.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .brand-sub{font-size:11.5px; color:var(--muted); margin-top:-2px; white-space:nowrap;}
 .brand-text{display:flex; flex-direction:column; min-width:0;}
