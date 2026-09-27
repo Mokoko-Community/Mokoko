@@ -42,6 +42,7 @@ code,.mono{font-family:"JetBrains Mono",monospace;}
 .brand:hover .logo-mark{transform:rotate(2deg);}
 .logo-mark img{height:44px; width:auto; display:block; filter:var(--logo-filter);}
 .brand-name{font-size:19.8px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.brand-name .brand-hl{color:var(--accent);}
 .brand-sub{font-size:13.8px; color:var(--muted); margin-top:-2.4px; white-space:nowrap;}
 .brand-text{display:flex; flex-direction:column; min-width:0;}
 
