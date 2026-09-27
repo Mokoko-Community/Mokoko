@@ -8,6 +8,25 @@
     root.setAttribute('data-theme', effectiveDark ? 'light' : 'dark');
   });
 
+  var linksBtn = document.getElementById('linksBtn');
+  var dropdown = document.getElementById('linksDropdown');
+  if(linksBtn && dropdown){
+    linksBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var isOpen = dropdown.classList.toggle('open');
+      linksBtn.classList.toggle('active', isOpen);
+    });
+    document.addEventListener('click', function(e){
+      if(!dropdown.contains(e.target) && e.target !== linksBtn){
+        dropdown.classList.remove('open');
+        linksBtn.classList.remove('active');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ dropdown.classList.remove('open'); linksBtn.classList.remove('active'); }
+    });
+  }
+
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
   function isMobile(){
