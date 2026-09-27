@@ -60,10 +60,12 @@ code,.mono{font-family:"JetBrains Mono",monospace;}
 .icon-btn:hover{border-color:var(--accent);}
 .icon-btn:active{transform:scale(.9);}
 .menu-btn{display:flex;}
-.menu-btn svg{transition:transform .2s ease;}
-.menu-btn.active svg{transform:rotate(90deg);}
+.menu-btn .ham-line{transition:transform .25s ease, opacity .2s ease; transform-box:view-box; transform-origin:12px 12px;}
+.menu-btn.active .l1{transform:translateY(6px) rotate(45deg);}
+.menu-btn.active .l2{opacity:0;}
+.menu-btn.active .l3{transform:translateY(-6px) rotate(-45deg);}
 
-.shell{display:flex; max-width:1280px; margin:0 auto;}
+.shell{display:flex; width:100%;}
 nav.sidebar{width:250px; min-width:0; flex:none; padding:24px 14px 60px; position:sticky; top:64px; align-self:flex-start; height:calc(100vh - 64px); overflow-y:auto; overflow-x:hidden; transition:width .22s ease, padding .22s ease, opacity .18s ease; opacity:1;}
 body.sidebar-collapsed nav.sidebar{width:0 !important; min-width:0; padding-left:0; padding-right:0; border-right:none; opacity:0;}
 .navgroup{margin-bottom:6px; white-space:nowrap;}
