@@ -128,17 +128,19 @@ mark{background:var(--accent-soft); color:var(--accent); border-radius:3.6px; pa
 body{overflow-x:hidden;}
 @media (max-width:980px){ main{padding:33.6px 28.8px 120px;} }
 @media (max-width:760px){
-  .topbar{gap:10px; padding:0 14px;}
-  .brand{gap:8px;}
-  .logo-mark img{height:34px;}
-  .brand-name{font-size:16.8px;}
-  .brand-sub{font-size:11px;}
-  .icon-btn{width:36px; height:36px;}
-  .icon-btn svg{width:17px; height:17px;}
-  .topbar-right{gap:6px;}
+  .topbar{gap:6px; padding:0 10px; height:auto; min-height:64px;}
+  .brand{gap:6px;}
+  .logo-mark img{height:26px;}
+  .brand-name{font-size:14.4px; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.2;}
+  .brand-sub{font-size:10.5px;}
+  .icon-btn{width:32px; height:32px;}
+  .icon-btn svg{width:15px; height:15px;}
+  .topbar-right{gap:5px;}
   .menu-btn{display:flex;}
-  nav.sidebar{position:fixed; left:0; top:76.8px; top:calc(76.8px + env(safe-area-inset-top,0px)); height:calc(100vh - 76.8px); background:var(--bg); border-right:1.2px solid var(--border); transform:translateX(-100%); transition:transform .2s ease; z-index:15; width:78vw; max-width:336px;}
+  nav.sidebar{position:fixed; left:0; top:0; top:env(safe-area-inset-top,0px); height:100vh; height:100dvh; width:82vw; max-width:340px; background:var(--bg); border-right:1.2px solid var(--border); transform:translateX(-100%); transition:transform .2s ease; z-index:15; padding-top:calc(28.8px + env(safe-area-inset-top,0px));}
   nav.sidebar.open{transform:translateX(0); box-shadow:9.6px 0 28.8px var(--shadow);}
+  body.menu-open .topbar{visibility:hidden;}
+  body.menu-open .topbar .menu-btn{visibility:visible;}
   .searchwrap{display:none;}
   main{padding:24px 18px 120px;}
   h1{font-size:27px;}
