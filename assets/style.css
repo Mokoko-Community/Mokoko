@@ -68,6 +68,7 @@ code,.mono{font-family:"JetBrains Mono",monospace;}
 .dropdown.open{opacity:1; transform:translateY(0); pointer-events:auto;}
 .dropdown a{padding:9px 11px; border-radius:8px; font-size:13.8px; color:var(--text); display:block; text-decoration:none;}
 .dropdown a:hover{background:var(--surface-2); color:var(--accent);}
+.sidebar-backdrop{display:none;}
 .icon-btn{width:40.8px; height:40.8px; border-radius:9.6px; border:1.2px solid var(--border); background:var(--surface-2); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text); flex:none; transition:transform .15s ease, background .15s ease, border-color .15s ease;}
 .icon-btn svg{width:19.2px;height:19.2px;}
 .icon-btn:hover{border-color:var(--accent);}
@@ -131,7 +132,7 @@ body{overflow-x:hidden;}
   .brand{gap:8px;}
   .logo-mark img{height:34px;}
   .brand-name{font-size:16.8px;}
-  .brand-sub{display:none;}
+  .brand-sub{font-size:11px;}
   .icon-btn{width:36px; height:36px;}
   .icon-btn svg{width:17px; height:17px;}
   .topbar-right{gap:6px;}
@@ -146,4 +147,14 @@ body{overflow-x:hidden;}
   .pagenav-card.next{align-items:flex-start; text-align:left;}
   .pagenav-card.next .label{flex-direction:row;}
   .dropdown{right:-6px; min-width:170px;}
+  .sidebar-backdrop{
+    display:block; position:fixed; inset:0; z-index:14;
+    background:rgba(10,10,10,.4); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity .22s ease;
+  }
+  .sidebar-backdrop.open{opacity:1; pointer-events:auto;}
+  .menu-btn.active{
+    position:fixed; left:auto; right:16px; top:calc(16px + env(safe-area-inset-top,0px));
+    z-index:40; box-shadow:0 10px 26px var(--shadow);
+  }
 }
