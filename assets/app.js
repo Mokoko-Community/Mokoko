@@ -37,8 +37,10 @@
   menuBtn.addEventListener('click', function(){
     menuBtn.classList.toggle('active');
     if(isMobile()){
+      var willOpen = !sidebar.classList.contains('open');
       sidebar.classList.toggle('open');
       if(backdrop) backdrop.classList.toggle('open');
+      document.body.classList.toggle('menu-open', willOpen);
     } else {
       document.body.classList.toggle('sidebar-collapsed');
     }
@@ -48,6 +50,7 @@
       sidebar.classList.remove('open');
       menuBtn.classList.remove('active');
       if(backdrop) backdrop.classList.remove('open');
+      document.body.classList.remove('menu-open');
     }
   });
   if(backdrop){
@@ -55,6 +58,7 @@
       sidebar.classList.remove('open');
       menuBtn.classList.remove('active');
       backdrop.classList.remove('open');
+      document.body.classList.remove('menu-open');
     });
   }
 
