@@ -29,21 +29,34 @@
 
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('sidebarBackdrop');
   function isMobile(){
     try { return window.matchMedia('(max-width:760px)').matches; }
     catch(e){ return window.innerWidth <= 760; }
   }
   menuBtn.addEventListener('click', function(){
     menuBtn.classList.toggle('active');
-    if(isMobile()){ sidebar.classList.toggle('open'); }
-    else { document.body.classList.toggle('sidebar-collapsed'); }
+    if(isMobile()){
+      sidebar.classList.toggle('open');
+      if(backdrop) backdrop.classList.toggle('open');
+    } else {
+      document.body.classList.toggle('sidebar-collapsed');
+    }
   });
   sidebar.addEventListener('click', function(e){
     if(e.target.closest('a')){
       sidebar.classList.remove('open');
       menuBtn.classList.remove('active');
+      if(backdrop) backdrop.classList.remove('open');
     }
   });
+  if(backdrop){
+    backdrop.addEventListener('click', function(){
+      sidebar.classList.remove('open');
+      menuBtn.classList.remove('active');
+      backdrop.classList.remove('open');
+    });
+  }
 
   // Mark active nav link by current filename (works with or without .html / trailing slash)
   function normalize(seg){
