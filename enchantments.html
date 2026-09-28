@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enchantments · Mokoko! Community Wiki</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ham-line l1" x1="3" y1="6" x2="21" y2="6"/><line class="ham-line l2" x1="3" y1="12" x2="21" y2="12"/><line class="ham-line l3" x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <div class="logo-mark"><img src="assets/logo.png" alt="Mokoko!"></div>
+    <div class="brand-text">
+      <div class="brand-name"><span class="brand-hl">Mokoko!</span> Community</div>
+      <div class="brand-sub">Documentation</div>
+    </div>
+  </a>
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="searchInput" placeholder="Search this page…" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="menu-wrap">
+      <button class="icon-btn menu-toggle" id="linksBtn" aria-label="More links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="dropdown" id="linksDropdown">
+        <a href="http://store.mokoko.org/" target="_blank" rel="noopener">Store</a>
+        <a href="#" target="_blank" rel="noopener">Discord</a>
+        <a href="https://minecraft-mp.com/server/362210/vote/" target="_blank" rel="noopener">Vote &mdash; minecraft-mp.com</a>
+        <a href="https://minecraftservers.org/vote/692405" target="_blank" rel="noopener">Vote &mdash; minecraftservers.org</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar">
+<div class="navgroup"><div class="navgroup-title">Getting Started</div>
+<a class="navlink" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M9 22V12h6v10"/></svg><span>Welcome</span></a>
+<a class="navlink" href="joining.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span>Joining the Server</span></a>
+<a class="navlink" href="rules.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><span>Server Rules</span></a>
+</div>
+<div class="navgroup"><div class="navgroup-title">Gameplay</div>
+<a class="navlink" href="survival.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg><span>Survival Basics</span></a>
+<a class="navlink" href="economy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg><span>Economy & Shops</span></a>
+<a class="navlink" href="claims.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Land Claims</span></a>
+<a class="navlink" href="enchantments.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 13l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg><span>Enchantments</span></a>
+<a class="navlink" href="limits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Server Limits</span></a>
+</div>
+<div class="navgroup"><div class="navgroup-title">Community</div>
+<a class="navlink" href="ranks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/></svg><span>Ranks & Perks</span></a>
+<a class="navlink" href="events.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Events</span></a>
+<a class="navlink" href="faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg><span>FAQ</span></a>
+</div>
+  </nav>
+
+  <main id="mainContent">
+    <div class="eyebrow">Gameplay</div>
+    <h1>Enchantments</h1>
+    <p class="lede">171 custom enchantments &mdash; name, effect, max level, and the items they apply to.</p>
+
+<p>Use the search bar above to jump straight to an enchantment by name or effect.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Name</th><th>Description</th><th>Max Lvl</th><th>Applies To</th></tr>
+  <tr><td>Abyssal</td><td>Double damage to mobs in Nether.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Amphibious</td><td>Breathe underwater.</td><td>1</td><td>Helmets</td></tr>
+<tr><td>Anchor</td><td>Chance to cause no knockback to mobs.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Angler's Edge</td><td>Get more exp from fishing.</td><td>3</td><td>Fishing Rod</td></tr>
+<tr><td>Aqualung</td><td>Chance to regain air when mining under water.</td><td>2</td><td>Pickaxe</td></tr>
+<tr><td>Backfire</td><td>Chance to explode enemy when hit by their arrows.</td><td>3</td><td>Chestplate</td></tr>
+<tr><td>Bastion</td><td>Chance to gain Damage Resistance when defending.</td><td>2</td><td>Armor</td></tr>
+<tr><td>Beheading</td><td>Chance for an opponent's head to drop on death.</td><td>3</td><td>Swords, Axes</td></tr>
+<tr><td>Blastguard</td><td>Chance to be immune to explosive damage, at higher levels you have a chance to heal.</td><td>3</td><td>Armor</td></tr>
+<tr><td>Blastoff</td><td>Blast off into the air at low HP.</td><td>3</td><td>Boots</td></tr>
+<tr><td>Blazing Hook</td><td>The hook ignites.</td><td>3</td><td>Fishing Rod</td></tr>
+<tr><td>Blight</td><td>Chance to give your enemy mining fatigue.</td><td>2</td><td>Armor</td></tr>
+<tr><td>Bloodthirst</td><td>A chance to heal you for up to 3hp a few seconds after you strike.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Bolstered</td><td>Reduces damage dealt to you.</td><td>4</td><td>Elytra</td></tr>
+<tr><td>Bolt</td><td>Chance to call down lightning on the opponent.</td><td>3</td><td>Swords, Bow, Crossbow, Trident</td></tr>
+<tr><td>Bounce</td><td>Gives jump boost.</td><td>3</td><td>Boots</td></tr>
+<tr><td>Bowyer</td><td>Increases damage dealt with bows.</td><td>4</td><td>Bow</td></tr>
+<tr><td>Brimstone</td><td>Explosive fire effect.</td><td>3</td><td>Swords, Axes</td></tr>
+<tr><td>Catapult</td><td>Launch yourself by right-clicking.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Chilled</td><td>Can cause slowness to attacker when defending.</td><td>3</td><td>Armor</td></tr>
+<tr><td>Clarity</td><td>Chance to cure blindness and gain night vision when hit.</td><td>3</td><td>Armor</td></tr>
+<tr><td>Cogwork</td><td>Added speed when equipped.</td><td>3</td><td>Boots</td></tr>
+<tr><td>Collision</td><td>Chance to double damage dealt.</td><td>4</td><td>Trident</td></tr>
+<tr><td>Colossal Blade</td><td>Multiplies damage against players who are wielding a Bow at the time they are hit.</td><td>5</td><td>Sword</td></tr>
+<tr><td>Combust</td><td>Set all mobs in radius on fire.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Concussion</td><td>Chance to push back your attacker when your health is low.</td><td>5</td><td>Chestplates</td></tr>
+<tr><td>Consume</td><td>Chance to restore food while killing mobs.</td><td>3</td><td>Weapons</td></tr>
+<tr><td>Corrode</td><td>Chance to deal extra durability damage to all enemy armor with every attack.</td><td>4</td><td>Swords</td></tr>
+<tr><td>Crystallize</td><td>Chance for an ore block to turn into its block</td><td>1</td><td>Pickaxe</td></tr>
+<tr><td>Curious Mind</td><td>Chance to increase EXP drops from mobs.</td><td>4</td><td>Swords</td></tr>
+<tr><td>Dazzle</td><td>A chance of causing blindness when attacking.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Deadeye</td><td>Headshots with bows deal double damage.</td><td>5</td><td>Bow</td></tr>
+<tr><td>Deathless</td><td>Chance to prevents your armor from taking durability damage.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Decay</td><td>A chance to give the wither effect.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Deepfreeze</td><td>Chance to slow and bleed opponents.</td><td>5</td><td>Swords</td></tr>
+<tr><td>Deflection</td><td>Chance to prevent enemy arrow from dealing damage.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Detonating</td><td>Chance for arrows to detonate.</td><td>5</td><td>Bow</td></tr>
+<tr><td>Disarray</td><td>Chance to prevent opponents guards from spawning.</td><td>3</td><td>Armor</td></tr>
+<tr><td>Discord</td><td>Increases Trident melee damage.</td><td>3</td><td>Trident</td></tr>
+<tr><td>Disrupt</td><td>Chance to give your enemy mining fatigue.</td><td>2</td><td>Swords</td></tr>
+<tr><td>Douse</td><td>Chance to extinguish yourself when on fire.</td><td>3</td><td>Leggings</td></tr>
+<tr><td>Duelist</td><td>Chance to reduces incoming damage while wielding a sword by up to 22% at max level.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Duplication</td><td>Chance to multiply ore drops.</td><td>5</td><td>Pickaxe</td></tr>
+<tr><td>Ember Walker</td><td>Walk on Lava.</td><td>1</td><td>Boots</td></tr>
+<tr><td>Enduring</td><td>Weapons with this enchant become unbreakable</td><td>1</td><td>Weapons</td></tr>
+<tr><td>Entangle</td><td>Chance to slow and fatigue enemies with projectiles.</td><td>4</td><td>Bows</td></tr>
+<tr><td>Enthrall</td><td>Your attack pulls mobs towards you.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Envenomed</td><td>Chance to give poison to your attacker.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Evade</td><td>Chance to dodge physical enemy, chance increases when sneaking.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Everlasting</td><td>Tools with this enchant become unbreakable</td><td>1</td><td>Tools</td></tr>
+<tr><td>Excavate</td><td>Chance to break in 3x3 area.</td><td>5</td><td>Pickaxes, Shovels</td></tr>
+<tr><td>Executioner</td><td>Increases damage dealt to Passive Mobs.</td><td>4</td><td>Swords, Axes</td></tr>
+<tr><td>Fade</td><td>A chance to give the wither effect.</td><td>5</td><td>Bow, Crossbow, Trident</td></tr>
+<tr><td>Famished</td><td>Chance to regain hunger while fighting.</td><td>4</td><td>Swords, Axes</td></tr>
+<tr><td>Feralbane</td><td>Increases damage dealt to Hostile Mobs.</td><td>4</td><td>Swords, Axes</td></tr>
+<tr><td>Flare</td><td>Light opponents on fire.</td><td>3</td><td>Trident</td></tr>
+<tr><td>Fortified</td><td>Chance to recover durability when damaged by players.</td><td>3</td><td>Armor</td></tr>
+<tr><td>Fortune</td><td>Chance to increase luck while fishing.</td><td>3</td><td>Fishing Rod</td></tr>
+<tr><td>Fracture</td><td>Chance to deal extra durability damage to all enemy armor with every attack.</td><td>4</td><td>Axes</td></tr>
+<tr><td>Frenzied</td><td>Chance of strength and mining fatigue.</td><td>5</td><td>Swords, Axes</td></tr>
+<tr><td>Glacier</td><td>A chance of causing the slowness effect on your enemy.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Grandeur</td><td>Gives particles and sound effects.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Graveblow</td><td>Increases damage dealt to Zombies.</td><td>5</td><td>Swords, Axes</td></tr>
+<tr><td>Gravity Well</td><td>Your attack pulls players towards you.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Groundslam</td><td>Deal damage to nearby mobs when taking fall damage.</td><td>3</td><td>Boots</td></tr>
+<tr><td>Harpooner</td><td>Chance to receive double fishing drops.</td><td>3</td><td>Fishing Rod</td></tr>
+<tr><td>Harvester of Souls</td><td>A chance to give your opponent the Wither and Blindness effects while dealing damage</td><td>4</td><td>Axe</td></tr>
+<tr><td>Heavy Hand</td><td>Chance to strike with great force.</td><td>4</td><td>Axes</td></tr>
+<tr><td>Hemorrhage</td><td>Make your opponent bleed.</td><td>6</td><td>Axes</td></tr>
+<tr><td>Hex</td><td>Gives a chance to deal weakness.</td><td>6</td><td>Armor</td></tr>
+<tr><td>Hollow</td><td>Increases damage dealt to Hostile Mobs.</td><td>4</td><td>Bow, Crossbow, Trident</td></tr>
+<tr><td>Ignite</td><td>Set all players in radius on fire.</td><td>3</td><td>Axes</td></tr>
+<tr><td>Inferno Bolt</td><td>Arrows turn into fireballs.</td><td>5</td><td>Bow</td></tr>
+<tr><td>Infernobane</td><td>Increases damage dealt to nether mobs.</td><td>5</td><td>Weapons</td></tr>
+<tr><td>Insight</td><td>Chance to gain more experience from ores.</td><td>5</td><td>Tools</td></tr>
+<tr><td>Juggernaut</td><td>Chance to decreases damage from enemy axes by 2% per level.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Keen Hook</td><td>Deal damage with the hook.</td><td>9</td><td>Fishing Rod</td></tr>
+<tr><td>Laceration</td><td>Make your enemy bleed if hit using a melee attack.</td><td>4</td><td>Trident</td></tr>
+<tr><td>Leaden</td><td>Decreases damage from enemy bows by 2% per level.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Leech</td><td>A chance to steal health when attacking.</td><td>5</td><td>Swords</td></tr>
+<tr><td>Lightfoot</td><td>Chance to get a burst of haste.</td><td>3</td><td>Swords, Axes</td></tr>
+<tr><td>Lode Runner</td><td>Mine an entire ore vein</td><td>3</td><td>Pickaxes</td></tr>
+<tr><td>Lumberjack</td><td>Chance to break a tree in one hit</td><td>3</td><td>Axes</td></tr>
+<tr><td>Luminous</td><td>Gives permanent night vision.</td><td>1</td><td>Helmet</td></tr>
+<tr><td>Magma</td><td>Chance of setting your attacker ablaze.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Marksrider</td><td>Multiplies damage against players who are wielding a Sword at the time they are hit.</td><td>5</td><td>Bow, Crossbow, Trident</td></tr>
+<tr><td>Marrowbreaker</td><td>Increases damage dealt to Skeletons.</td><td>3</td><td>Swords, Axes</td></tr>
+<tr><td>Mayhem</td><td>Deal weakness and wither effects.</td><td>5</td><td>Trident</td></tr>
+<tr><td>Mend</td><td>Chance to recover durability when damaged by mobs.</td><td>3</td><td>Armor</td></tr>
+<tr><td>Nano-Feed</td><td>Chance to restore food every few seconds.</td><td>3</td><td>Helmets</td></tr>
+<tr><td>Nocturne</td><td>Deal more damage to mobs at night.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Null-Gravity</td><td>Chance to negate fall damage.</td><td>3</td><td>Boots</td></tr>
+<tr><td>Obsidian</td><td>Gives permanent fire resistance.</td><td>1</td><td>Armor</td></tr>
+<tr><td>Parry</td><td>A chance to negate an attack and deal up to 4 damage back.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Phantom Step</td><td>When hit you have a chance to teleport directly behind your opponent.</td><td>8</td><td>Armor</td></tr>
+<tr><td>Plague</td><td>A chance of giving poison effect.</td><td>3</td><td>Bow, Crossbow, Trident</td></tr>
+<tr><td>Plated</td><td>Decreases damage from enemy swords by 2% per level.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Profane</td><td>Defend with weakness and wither effects.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Puncture</td><td>Inflicts more damage.</td><td>5</td><td>Bows</td></tr>
+<tr><td>Purify</td><td>A chance of removing bad potion effects.</td><td>4</td><td>Swords</td></tr>
+<tr><td>Quicken</td><td>Chance to gain Haste after breaking blocks.</td><td>3</td><td>Tools</td></tr>
+<tr><td>Radius Strike</td><td>Damages mobs within a radius that increases with the level of enchant.</td><td>7</td><td>Swords, Axes</td></tr>
+<tr><td>Rally Call</td><td>Call your allies to your aid if you are in danger.</td><td>3</td><td>Goat horn</td></tr>
+<tr><td>Rampage</td><td>Chance for arrows to burst.</td><td>5</td><td>Crossbow</td></tr>
+<tr><td>Rampage Aura</td><td>Chance to kill multiple monsters in radius.</td><td>5</td><td>Swords</td></tr>
+<tr><td>Rebuff</td><td>Absorb enemy damage and send it back.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Recharge</td><td>Chance to restore food while mining.</td><td>3</td><td>Pickaxes</td></tr>
+<tr><td>Recoup</td><td>Gain some health back after kills.</td><td>3</td><td>Weapons</td></tr>
+<tr><td>Redirect</td><td>Chance of poisoning opponent and gaining regeneration.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Refine</td><td>Chance to smelt mined blocks.</td><td>3</td><td>Pickaxes</td></tr>
+<tr><td>Regrower</td><td>Regrows crops when you break them.</td><td>1</td><td>Hoes</td></tr>
+<tr><td>Renew</td><td>Upon breaking, item has a chance to lose this enchantment and repair half of its durability.</td><td>4</td><td>Tools</td></tr>
+<tr><td>Repulsion</td><td>Chance to push away your opponent.</td><td>5</td><td>Swords</td></tr>
+<tr><td>Retreat</td><td>Chance to distance yourself from your enemies and gain regeneration.</td><td>4</td><td>Weapons</td></tr>
+<tr><td>Ricochet</td><td>Chance for arrows to bounce off you while holding item with this enchant.</td><td>6</td><td>Axe</td></tr>
+<tr><td>Rocket Arrow</td><td>Arrows turn into fireballs.</td><td>5</td><td>Crossbow</td></tr>
+<tr><td>Sap</td><td>Chance to give your enemy mining fatigue.</td><td>1</td><td>Axes</td></tr>
+<tr><td>Scorch</td><td>Increases damage dealt to Spiders.</td><td>3</td><td>Swords, Axes</td></tr>
+<tr><td>Scramble</td><td>Disorganize opponent's hotbar.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Scythe</td><td>Chance to reap crops in 3x3 area.</td><td>3</td><td>Hoes</td></tr>
+<tr><td>Sentinels</td><td>A chance to spawn iron golems to assist you and watch over you.</td><td>10</td><td>Armor</td></tr>
+<tr><td>Seraphic</td><td>Heals when damaged.</td><td>5</td><td>Armor</td></tr>
+<tr><td>Shade Stalker</td><td>Freeze mobs at night.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Sharpshooter</td><td>Increases damage dealt with Crossbows.</td><td>4</td><td>Crossbow</td></tr>
+<tr><td>Shield</td><td>A chance to absorb enemy damage</td><td>4</td><td>Armor</td></tr>
+<tr><td>Sow</td><td>Sow seeds in a 3x3 area by shift+right-clicking.</td><td>3</td><td>Hoes</td></tr>
+<tr><td>Spook</td><td>Chance to replace your opponents helmet to a pumpkin for a short time.</td><td>5</td><td>Weapons</td></tr>
+<tr><td>Sprint Charge</td><td>Chance of speed boost when taking off with elytra.</td><td>3</td><td>Elytra</td></tr>
+<tr><td>Stagger</td><td>Chance to be pushed back when getting hit.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Starvation</td><td>A chance to give your opponent the hunger effect.</td><td>4</td><td>Weapons</td></tr>
+<tr><td>Stormcaller</td><td>Strike monsters with lightning every 3 consecutive hits.</td><td>3</td><td>Weapons</td></tr>
+<tr><td>Stout</td><td>Chance to receive less damage.</td><td>6</td><td>Chestplates</td></tr>
+<tr><td>Strip</td><td>Chance of unequipping random armor piece from your opponent.</td><td>8</td><td>Sword</td></tr>
+<tr><td>Stun</td><td>Gives lightning effect and a chance for slowness and slow swinging.</td><td>4</td><td>Swords, Axes</td></tr>
+<tr><td>Suppress</td><td>Chance to disarm opponent.</td><td>2</td><td>Bow, Crossbow</td></tr>
+<tr><td>Sureaim</td><td>Headshots with tridents deal double damage.</td><td>5</td><td>Trident</td></tr>
+<tr><td>Sureshot</td><td>Greatly increases damage dealt to enemy players that have a bow in their hands.</td><td>4</td><td>Bow</td></tr>
+<tr><td>Surge</td><td>Unlocks additional hearts.</td><td>3</td><td>Armor</td></tr>
+<tr><td>Sweep</td><td>Damages players within a radius that increases with the level of enchant.</td><td>7</td><td>Axes</td></tr>
+<tr><td>Swiftness</td><td>Allows you to swing your tools faster.</td><td>3</td><td>Tools</td></tr>
+<tr><td>Taproot</td><td>Sow carrots in a 3x3 area by shift+right-clicking.</td><td>3</td><td>Hoes</td></tr>
+<tr><td>Tempered</td><td>Protects weapons and tools durability, items will take longer to break.</td><td>10</td><td>Weapons and tools</td></tr>
+<tr><td>Tether</td><td>Automatically retrieves the fishing rod when it gets a bite.</td><td>4</td><td>Fishing Rod</td></tr>
+<tr><td>Tide Strider</td><td>Walk on Water.</td><td>1</td><td>Boots</td></tr>
+<tr><td>Tinkerer</td><td>Repair your weapon in exchange for dealing less damage.</td><td>5</td><td>Axe</td></tr>
+<tr><td>Toxin</td><td>A chance of giving poison effect.</td><td>3</td><td>Swords, Axes</td></tr>
+<tr><td>Tracker</td><td>Increases damage dealt to Passive Mobs.</td><td>4</td><td>Bow, Crossbow, Trident</td></tr>
+<tr><td>Tremor</td><td>Chance to throw your attackers into the air.</td><td>6</td><td>Boots</td></tr>
+<tr><td>Triton</td><td>Increases damage dealt with Tridents.</td><td>4</td><td>Trident</td></tr>
+<tr><td>Tuber Tuber</td><td>Sow potatoes in a 3x3 area by shift+right-clicking.</td><td>3</td><td>Hoes</td></tr>
+<tr><td>Twin Blow</td><td>A chance to strike twice.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Twinfold</td><td>Chance to multiply mob drops.</td><td>5</td><td>Swords</td></tr>
+<tr><td>Undertow</td><td>Deal double damage while in water.</td><td>4</td><td>Boots</td></tr>
+<tr><td>Unhinged</td><td>Strike lightning at nearby players.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Vanish</td><td>Chance to become invisible when low on health.</td><td>4</td><td>Armor</td></tr>
+<tr><td>Vanish Bomb</td><td>When you are near death, you will spawn a smoke bomb to distract your enemies.</td><td>8</td><td>Helmet</td></tr>
+<tr><td>Velocity</td><td>Chance to gain speed boost with fireworks.</td><td>3</td><td>Elytra</td></tr>
+<tr><td>Venomous Hook</td><td>Poisons the hook.</td><td>3</td><td>Fishing Rod</td></tr>
+<tr><td>Verdict</td><td>Chance of poisoning opponent and gaining regeneration.</td><td>5</td><td>Elytra</td></tr>
+<tr><td>Vertigo</td><td>Chance to give nausea effect.</td><td>4</td><td>Swords</td></tr>
+<tr><td>Vital Strike</td><td>Increase damage done with critical hit.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Voidbane</td><td>Increases damage dealt to Enderman and Ender dragons.</td><td>5</td><td>Weapons</td></tr>
+<tr><td>Voidlord</td><td>Double damage to mobs in End.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Voidstrike</td><td>Chance to deal double damage while leaving enemy blind.</td><td>4</td><td>Weapons</td></tr>
+<tr><td>Volley</td><td>Rain arrows over opponent.</td><td>3</td><td>Bow</td></tr>
+<tr><td>Wardplate</td><td>Chance to gain speed when taking fall damage.</td><td>3</td><td>Boots</td></tr>
+<tr><td>Warlord</td><td>Chance to inflicts more axe damage.</td><td>4</td><td>Axes</td></tr>
+<tr><td>Wraiths</td><td>Chance to spawn guard blazes.</td><td>10</td><td>Armor</td></tr>
+<tr><td>Wrest</td><td>Chance to disarm opponent.</td><td>3</td><td>Swords</td></tr>
+<tr><td>Yank</td><td>Pull hit entity towards you.</td><td>3</td><td>Fishing Rod</td></tr>
+<tr><td>Zombie Decoy</td><td>When hit you have a chance to spawn zombie hordes to distract and disorient your opponents.</td><td>10</td><td>Boots</td></tr>
+</table>
+</div>
+
+    <div class="pagenav"><a class="pagenav-card prev" href="claims.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Land Claims</span></a><a class="pagenav-card next" href="limits.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Server Limits</span></a></div>
+  </main>
+</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
