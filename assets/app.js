@@ -5,7 +5,9 @@
     var current = root.getAttribute('data-theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     var effectiveDark = current === 'dark' || (!current && prefersDark);
-    root.setAttribute('data-theme', effectiveDark ? 'light' : 'dark');
+    var next = effectiveDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('mokoko-theme', next); }catch(e){}
   });
 
   var linksBtn = document.getElementById('linksBtn');
