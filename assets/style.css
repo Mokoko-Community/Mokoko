@@ -137,13 +137,28 @@ body{overflow-x:hidden;}
   .icon-btn svg{width:15px; height:15px;}
   .topbar-right{gap:5px;}
   .menu-btn{display:flex;}
-  nav.sidebar{position:fixed; left:0; top:0; top:env(safe-area-inset-top,0px); height:100vh; height:100dvh; width:82vw; max-width:340px; background:var(--bg); border-right:1.2px solid var(--border); transform:translateX(-100%); transition:transform .2s ease; z-index:15; padding-top:calc(28.8px + env(safe-area-inset-top,0px));}
+  nav.sidebar{position:fixed; left:0; top:0; top:env(safe-area-inset-top,0px); height:100vh; height:100dvh; width:72vw; max-width:296px; background:var(--bg); border-right:1.2px solid var(--border); transform:translateX(-100%); transition:transform .2s ease; z-index:15; padding-top:calc(28.8px + env(safe-area-inset-top,0px));}
   nav.sidebar.open{transform:translateX(0); box-shadow:9.6px 0 28.8px var(--shadow);}
   body.menu-open .topbar{visibility:hidden;}
   body.menu-open .topbar .menu-btn{visibility:visible;}
   .searchwrap{display:none;}
   main{padding:24px 18px 120px;}
-  h1{font-size:27px;}
+  body{font-size:15px;}
+  .eyebrow{font-size:11.5px;}
+  h1{font-size:23px; letter-spacing:-.005em;}
+  .lede{font-size:14.5px; margin-bottom:22px;}
+  h2{font-size:17px; margin:30px 0 8px;}
+  h3{font-size:14.5px; margin:20px 0 6px;}
+  .callout{font-size:13.5px; padding:12px 14px;}
+  table{font-size:13px;}
+  th{font-size:11.5px;}
+  .card h4{font-size:13.5px;}
+  .card p{font-size:12.5px;}
+  .navlink{font-size:13.5px; padding:7px 10px;}
+  .navgroup-title{font-size:10.5px; padding:10px 10px 5px;}
+  .pagenav-card .title{font-size:14px;}
+  .pagenav-card .label{font-size:10.5px;}
+  .dropdown a{font-size:12.5px; padding:8px 10px;}
   .cards{grid-template-columns:1fr;}
   .pagenav{grid-template-columns:1fr; gap:10px;}
   .pagenav-card.next{align-items:flex-start; text-align:left;}
@@ -156,7 +171,7 @@ body{overflow-x:hidden;}
   }
   .sidebar-backdrop.open{opacity:1; pointer-events:auto;}
   .menu-btn.active{
-    position:fixed; left:auto; right:16px; top:calc(16px + env(safe-area-inset-top,0px));
+    position:fixed; left:auto; right:16px; top:calc(54px + env(safe-area-inset-top,0px));
     z-index:40; box-shadow:0 10px 26px var(--shadow);
   }
 }
