@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<title>Fishing · Mokoko! Community Wiki</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="manifest" href="assets/manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mokoko!">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="eyebrow">Gameplay</div>
+    <h1>Fishing</h1>
+    <p class="lede">Mokoko's fishing runs on PyroFishing &mdash; a progression system layered on top of vanilla fishing, with levels, augments, and a shop.</p>
+
+<p>PyroFishing turns fishing into its own progression loop: the more you fish, the more your fishing level and <b>entropy</b> grow, and entropy is what you spend on <b>augments</b> &mdash; custom enchantments for your rod.</p>
+<div class="cards">
+  <div class="card"><h4>Level</h4><p>Rises the more you fish, unlocking further progression.</p></div>
+  <div class="card"><h4>Entropy</h4><p>Currency earned from fishing and gutting, spent on augments.</p></div>
+  <div class="card"><h4>Augments</h4><p>Custom rod enchantments bought with entropy.</p></div>
+</div>
+<h2>Getting started</h2>
+<p>A maxed vanilla rod (Lure III, Luck of the Sea III, Unbreaking III, Mending) is the best starting point &mdash; and you'll fish up Mending rods more often the more you fish. Crouch + right-click while holding a rod (or run <code class="inline">/fish menu</code>) to open the PyroFishing menu.</p>
+<div class="callout">Don't sell Platinum or Mythical fish &mdash; they matter later on as you progress.</div>
+<h2>Commands</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code class="inline">/fish</code></td><td>Opens the basic fishing help menu</td></tr>
+  <tr><td><code class="inline">/fish menu</code></td><td>Opens the main fishing menu</td></tr>
+  <tr><td><code class="inline">/fish codex</code></td><td>Browse the fish codex</td></tr>
+  <tr><td><code class="inline">/fish shop</code></td><td>Sell your caught fish</td></tr>
+  <tr><td><code class="inline">/fish stats &lt;player&gt;</code></td><td>View fishing stats for yourself or another player</td></tr>
+  <tr><td><code class="inline">/fish bag</code></td><td>Opens your Fish Bag</td></tr>
+  <tr><td><code class="inline">/fish gut</code></td><td>Gut fish for bonus entropy</td></tr>
+  <tr><td><code class="inline">/fish augment</code></td><td>Opens the Augment menu</td></tr>
+  <tr><td><code class="inline">/fish augments</code></td><td>View all available augments</td></tr>
+  <tr><td><code class="inline">/fish entropy</code></td><td>Check your entropy balance</td></tr>
+  <tr><td><code class="inline">/fish boosters</code></td><td>View your active boosters</td></tr>
+  <tr><td><code class="inline">/fish market</code></td><td>View the fishing market</td></tr>
+  <tr><td><code class="inline">/ft info</code></td><td>View info on the current fishing tournament</td></tr>
+</table>
+</div>
+<div class="callout"><b>Server rule:</b> autofishing is allowed with any client, but only one account per person may autofish &mdash; no alts. See <a href="rules.html">Server Rules</a>.</div>
+
+    <div class="pagenav"><a class="pagenav-card prev" href="claims.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Land Claims</span></a><a class="pagenav-card next" href="enchantments.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Enchantments</span></a></div>
+  </main>
+</div>
+<div id="backdropSlot"></div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
