@@ -1,36 +1,97 @@
 (function(){
+  function syncThemeColor(){
+    var meta = document.getElementById('themeColorMeta');
+    if(!meta) return;
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme');
+    var prefersDark = false;
+    try{ prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){}
+    var isDark = current === 'dark' || (!current && prefersDark);
+    meta.setAttribute('content', isDark ? '#18191C' : '#FAF9F6');
+  }
+  syncThemeColor();
+
   var themeBtn = document.getElementById('themeBtn');
   themeBtn.addEventListener('click', function(){
     var root = document.documentElement;
     var current = root.getAttribute('data-theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     var effectiveDark = current === 'dark' || (!current && prefersDark);
-    root.setAttribute('data-theme', effectiveDark ? 'light' : 'dark');
+    var next = effectiveDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('mokoko-theme', next); }catch(e){}
+    syncThemeColor();
   });
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    });
+  }
+
+  var linksBtn = document.getElementById('linksBtn');
+  var dropdown = document.getElementById('linksDropdown');
+  if(linksBtn && dropdown){
+    linksBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var isOpen = dropdown.classList.toggle('open');
+      linksBtn.classList.toggle('active', isOpen);
+    });
+    document.addEventListener('click', function(e){
+      if(!dropdown.contains(e.target) && e.target !== linksBtn){
+        dropdown.classList.remove('open');
+        linksBtn.classList.remove('active');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ dropdown.classList.remove('open'); linksBtn.classList.remove('active'); }
+    });
+  }
 
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('sidebarBackdrop');
   function isMobile(){
     try { return window.matchMedia('(max-width:760px)').matches; }
     catch(e){ return window.innerWidth <= 760; }
   }
   menuBtn.addEventListener('click', function(){
     menuBtn.classList.toggle('active');
-    if(isMobile()){ sidebar.classList.toggle('open'); }
-    else { document.body.classList.toggle('sidebar-collapsed'); }
+    if(isMobile()){
+      var willOpen = !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open');
+      if(backdrop) backdrop.classList.toggle('open');
+      document.body.classList.toggle('menu-open', willOpen);
+    } else {
+      document.body.classList.toggle('sidebar-collapsed');
+    }
   });
   sidebar.addEventListener('click', function(e){
     if(e.target.closest('a')){
       sidebar.classList.remove('open');
       menuBtn.classList.remove('active');
+      if(backdrop) backdrop.classList.remove('open');
+      document.body.classList.remove('menu-open');
     }
   });
-
-  // Mark active nav link by current filename (works with or without .html / trailing slash)
-  function normalize(seg){
-    return (seg || '').toLowerCase().replace(/\.html$/, '').replace(/\/$/, '') || 'index';
+  if(backdrop){
+    backdrop.addEventListener('click', function(){
+      sidebar.classList.remove('open');
+      menuBtn.classList.remove('active');
+      backdrop.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    });
   }
-  var here = normalize(location.pathname.split('/').pop());
+
+  // Mark active nav link by current path (folder+filename, so index.html in
+  // different folders doesn't collide). Works with or without .html / trailing slash.
+  function normalize(pathStr){
+    var parts = (pathStr || '').split('/').filter(Boolean).map(function(s){
+      return s.toLowerCase().replace(/\.html$/, '');
+    });
+    return parts.slice(-2).join('/');
+  }
+  var here = normalize(location.pathname);
   document.querySelectorAll('.navlink').forEach(function(l){
     var href = normalize(l.getAttribute('href'));
     if(href === here) l.classList.add('active');

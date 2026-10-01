@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<title>How to Sell Fish · Mokoko! Community Wiki</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="manifest" href="../assets/manifest.json">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mokoko!">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="eyebrow">Fishing</div>
+    <h1>How to Sell Fish</h1>
+    <p class="lede">Two ways to cash in your catch: sell straight to the shop, or gut fish for extra entropy instead.</p>
+
+<h2>Selling at the Fish Shop</h2>
+<p>The simplest option &mdash; run <code class="inline">/fish shop</code> to sell whatever's in your inventory for its base price.</p>
+<h2>Fish Scales &mdash; risk it for more</h2>
+<p>Open <code class="inline">/fish scales</code> (or through the main menu), drag fish into the GUI, pick a scale type &mdash; Low, Medium, High, or Extreme &mdash; and press the anvil. Your fish gets a random weight tied directly to a percentage price swing, up or down, off its normal sell price.</p>
+<ul>
+  <li>Stack fish into one slot and they all scale together for the same result; split them into separate slots to risk each one individually.</li>
+  <li>Scaled fish don't count toward the shop's "special fish" bonus payout.</li>
+</ul>
+<h2>Gutting for Entropy</h2>
+<p>Gutting trades a fish for pure <a href="../fishing/index.html">entropy</a> &mdash; less than you'd get catching an equivalent fish fresh, but a useful top-up. Run <code class="inline">/fish gut</code> or open the Gutting Station from the main menu, drag fish in, and close the menu to gut them. It's one-way &mdash; there's no undoing a gut once it's done, and you only ever get entropy back, never items.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Tier</th><th>Entropy from Catching</th><th>Entropy from Gutting</th></tr>
+  <tr><td>Bronze</td><td>45</td><td>40</td></tr>
+  <tr><td>Silver</td><td>110</td><td>120</td></tr>
+  <tr><td>Gold</td><td>200</td><td>200</td></tr>
+  <tr><td>Diamond</td><td>350</td><td>500</td></tr>
+  <tr><td>Platinum</td><td>1,250</td><td>1,000</td></tr>
+  <tr><td>Mythical</td><td>10,000</td><td>Not guttable</td></tr>
+</table>
+</div>
+<p>The <a href="../fishing/augments.html">Precision Cutting</a> augment and the Better Gutting fishing skill both boost gutting income &mdash; they don't stack with each other, so pick one.</p>
+<div class="callout">Don't sell or gut Platinum or Mythical fish early &mdash; they matter more as you progress. Values above are server defaults and can be changed by staff.</div>
+
+    <div class="pagenav"><a class="pagenav-card prev" href="../fishing/index.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Fishing</span></a><a class="pagenav-card next" href="../fishing/augments.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Augments</span></a></div>
+  </main>
+</div>
+<div id="backdropSlot"></div>
+
+<script src="../assets/shell.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<title>Server Limits · Mokoko! Community Wiki</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="manifest" href="../assets/manifest.json">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mokoko!">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="eyebrow">Gameplay</div>
+    <h1>Server Limits</h1>
+    <p class="lede">Block placement and mob/entity spawn limits currently enforced on the server.</p>
+
+<div class="callout"><b>How limits work:</b> entity limits below are grouped &mdash; with GroupChunksRadius = 2, a 3&times;3 area of chunks shares one combined limit (not per single chunk). Block limits apply per single chunk (not grouped).</div>
+<h2>Block Placement Limits <span class="mono">(per chunk)</span></h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Block</th><th>Max per Chunk</th></tr>
+  <tr><td>Hopper</td><td>12</td></tr>
+<tr><td>Observer</td><td>12</td></tr>
+<tr><td>Piston</td><td>12</td></tr>
+<tr><td>Sticky Piston</td><td>12</td></tr>
+</table>
+</div>
+<h2>Entity Group Limits</h2>
+<p>These apply on top of the individual entity limits below &mdash; a combined cap across all listed mob types.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Group</th><th>Combined Limit</th></tr>
+  <tr><td>Animals</td><td>25</td></tr>
+<tr><td>Monsters</td><td>15</td></tr>
+</table>
+</div>
+<div class="cards">
+  <div class="card"><h4>Animals</h4><p>Pig, Cow, Horse, Sheep, Chicken, Wolf, Rabbit</p></div>
+  <div class="card"><h4>Monsters</h4><p>Zombie, Skeleton, Slime, Creeper, Enderman</p></div>
+</div>
+<h2>Individual Entity Spawn Limits <span class="mono">(grouped area)</span></h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Entity</th><th>Max</th></tr>
+  <tr><td>Bat</td><td>0</td></tr>
+<tr><td>Giant</td><td>1</td></tr>
+<tr><td>Fox</td><td>2</td></tr>
+<tr><td>Frog</td><td>2</td></tr>
+<tr><td>Ghast</td><td>2</td></tr>
+<tr><td>Glow Squid</td><td>2</td></tr>
+<tr><td>Nautilus</td><td>2</td></tr>
+<tr><td>Polar Bear</td><td>2</td></tr>
+<tr><td>Ravager</td><td>2</td></tr>
+<tr><td>Squid</td><td>2</td></tr>
+<tr><td>Zombie Horse</td><td>2</td></tr>
+<tr><td>Copper Golem</td><td>3</td></tr>
+<tr><td>Creaking</td><td>3</td></tr>
+<tr><td>Happy Ghast</td><td>3</td></tr>
+<tr><td>Iron Golem</td><td>3</td></tr>
+<tr><td>Llama</td><td>3</td></tr>
+<tr><td>Warden</td><td>3</td></tr>
+<tr><td>Wither</td><td>3</td></tr>
+<tr><td>Elder Guardian</td><td>4</td></tr>
+<tr><td>Goat</td><td>4</td></tr>
+<tr><td>Armor Stand</td><td>5</td></tr>
+<tr><td>Camel</td><td>5</td></tr>
+<tr><td>Cherry Boat</td><td>5</td></tr>
+<tr><td>Dark Oak Boat</td><td>5</td></tr>
+<tr><td>Dolphin</td><td>5</td></tr>
+<tr><td>Donkey</td><td>5</td></tr>
+<tr><td>Ender Dragon</td><td>5</td></tr>
+<tr><td>Endermite</td><td>5</td></tr>
+<tr><td>Jungle Boat</td><td>5</td></tr>
+<tr><td>Panda</td><td>5</td></tr>
+<tr><td>Parched</td><td>5</td></tr>
+<tr><td>Pufferfish</td><td>5</td></tr>
+<tr><td>Tropical Fish</td><td>5</td></tr>
+<tr><td>Zombie Nautilus</td><td>5</td></tr>
+<tr><td>Drowned</td><td>7</td></tr>
+<tr><td>Hoglin</td><td>7</td></tr>
+<tr><td>Husk</td><td>7</td></tr>
+<tr><td>Illusioner</td><td>7</td></tr>
+<tr><td>Wither Skeleton</td><td>7</td></tr>
+<tr><td>Birch Boat</td><td>8</td></tr>
+<tr><td>Evoker</td><td>8</td></tr>
+<tr><td>Guardian</td><td>8</td></tr>
+<tr><td>Mangrove Boat</td><td>8</td></tr>
+<tr><td>Oak Boat</td><td>8</td></tr>
+<tr><td>Pale Oak Boat</td><td>8</td></tr>
+<tr><td>Spruce Boat</td><td>8</td></tr>
+<tr><td>Vindicator</td><td>8</td></tr>
+<tr><td>Armadillo</td><td>10</td></tr>
+<tr><td>Arrow</td><td>10</td></tr>
+<tr><td>Axolotl</td><td>10</td></tr>
+<tr><td>Ender Pearl</td><td>10</td></tr>
+<tr><td>Fireball</td><td>10</td></tr>
+<tr><td>Parrot</td><td>10</td></tr>
+<tr><td>Rabbit</td><td>10</td></tr>
+<tr><td>Silverfish</td><td>10</td></tr>
+<tr><td>Skeleton Horse</td><td>10</td></tr>
+<tr><td>Allay</td><td>12</td></tr>
+<tr><td>Bee</td><td>12</td></tr>
+<tr><td>Blaze</td><td>12</td></tr>
+<tr><td>Bogged</td><td>12</td></tr>
+<tr><td>Camel Husk</td><td>12</td></tr>
+<tr><td>Cave Spider</td><td>12</td></tr>
+<tr><td>Chest Minecart</td><td>12</td></tr>
+<tr><td>Glow Item Frame</td><td>12</td></tr>
+<tr><td>Horse</td><td>12</td></tr>
+<tr><td>Magma Cube</td><td>12</td></tr>
+<tr><td>Mooshroom</td><td>12</td></tr>
+<tr><td>Ocelot</td><td>12</td></tr>
+<tr><td>Phantom</td><td>12</td></tr>
+<tr><td>Piglin</td><td>12</td></tr>
+<tr><td>Piglin Brute</td><td>12</td></tr>
+<tr><td>Pillager</td><td>12</td></tr>
+<tr><td>Salmon</td><td>12</td></tr>
+<tr><td>Shulker</td><td>12</td></tr>
+<tr><td>Skeleton</td><td>12</td></tr>
+<tr><td>Slime</td><td>12</td></tr>
+<tr><td>Sniffer</td><td>12</td></tr>
+<tr><td>Spider</td><td>12</td></tr>
+<tr><td>Stray</td><td>12</td></tr>
+<tr><td>Strider</td><td>12</td></tr>
+<tr><td>Sulfur Cube</td><td>12</td></tr>
+<tr><td>Tadpole</td><td>12</td></tr>
+<tr><td>Turtle</td><td>12</td></tr>
+<tr><td>Vex</td><td>12</td></tr>
+<tr><td>Villager</td><td>12</td></tr>
+<tr><td>Witch</td><td>12</td></tr>
+<tr><td>Zoglin</td><td>12</td></tr>
+<tr><td>Zombie Villager</td><td>12</td></tr>
+<tr><td>Zombie</td><td>14</td></tr>
+<tr><td>Chicken</td><td>15</td></tr>
+<tr><td>Cod</td><td>15</td></tr>
+<tr><td>Cow</td><td>15</td></tr>
+<tr><td>Creeper</td><td>15</td></tr>
+<tr><td>Enderman</td><td>15</td></tr>
+<tr><td>Mule</td><td>15</td></tr>
+<tr><td>Wolf</td><td>15</td></tr>
+<tr><td>Zombified Piglin</td><td>15</td></tr>
+<tr><td>Hopper Minecart</td><td>16</td></tr>
+<tr><td>Pig</td><td>17</td></tr>
+<tr><td>Sheep</td><td>17</td></tr>
+<tr><td>Snow Golem</td><td>18</td></tr>
+<tr><td>Item Frame</td><td>20</td></tr>
+<tr><td>Mannequin</td><td>30</td></tr>
+</table>
+</div>
+<h3>Unlimited entities</h3>
+<p>Acacia Boat, Acacia Chest Boat, Bamboo Chest Raft, Bamboo Raft, Birch Chest Boat, Breeze, Breeze Wind Charge, Cat, Cherry Chest Boat, Command Block Minecart, Dark Oak Chest Boat, Dragon Fireball, Egg, End Crystal, Experience Bottle, Experience Orb, Eye Of Ender, Falling Block, Firework Rocket, Fishing Bobber, Furnace Minecart, Item, Jungle Chest Boat, Lightning Bolt, Lingering Potion, Mangrove Chest Boat, Marker, Minecart, Oak Chest Boat, Ominous Item Spawner, Painting, Pale Oak Chest Boat, Player, Shulker Bullet, Small Fireball, Snowball, Spawner Minecart, Spectral Arrow, Splash Potion, Spruce Chest Boat, Tnt, Tnt Minecart, Trader Llama, Trident, Wandering Trader, Wind Charge, Wither Skull</p>
+
+    <div class="pagenav"><a class="pagenav-card prev" href="../gameplay/enchantments.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Enchantments</span></a><a class="pagenav-card next" href="../fishing/index.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Fishing</span></a></div>
+  </main>
+</div>
+<div id="backdropSlot"></div>
+
+<script src="../assets/shell.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
