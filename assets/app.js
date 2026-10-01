@@ -86,7 +86,9 @@
   // Mark active nav link by current path (folder+filename, so index.html in
   // different folders doesn't collide). Works with or without .html / trailing slash.
   function normalize(pathStr){
-    var parts = (pathStr || '').split('/').filter(Boolean).map(function(s){
+    pathStr = pathStr || '/';
+    if(pathStr.charAt(pathStr.length - 1) === '/') pathStr += 'index.html';
+    var parts = pathStr.split('/').filter(Boolean).map(function(s){
       return s.toLowerCase().replace(/\.html$/, '');
     });
     return parts.slice(-2).join('/');
