@@ -31,7 +31,7 @@
   // ---- Edit the 4 links below (Store / Discord / Vote / Vote) for the top-right dropdown ----
   var DROPDOWN_LINKS = [
     { label: "Store", href: "http://store.mokoko.org/" },
-    { label: "Discord", href: "#" },
+    { label: "Discord", href: "https://discord.gg/2gbfRfr4DE" },
     { label: "Vote \u2014 minecraft-mp.com", href: "https://minecraft-mp.com/server/362210/vote/" },
     { label: "Vote \u2014 minecraftservers.org", href: "https://minecraftservers.org/vote/692405" }
   ];
