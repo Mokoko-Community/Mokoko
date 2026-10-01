@@ -90,7 +90,13 @@ body.sidebar-collapsed nav.sidebar{width:0 !important; min-width:0; padding-left
 .navlink.active{background:var(--accent-soft); color:var(--accent); border-left-color:var(--accent); font-weight:500;}
 .navlink.active svg{opacity:1;}
 
-main{flex:1; min-width:0; padding:33.6px 50.4px 105px; max-width:945px; animation:fadeInUp .4s ease both;}
+main{flex:1; min-width:0; padding:33.6px 50.4px 105px; max-width:770px; animation:fadeInUp .4s ease both;}
+.toc{width:175px; flex:none; padding:33.6px 10px 60px; position:sticky; top:67.2px; align-self:flex-start; height:calc(100vh - 67.2px); overflow-y:auto; font-size:11px;}
+.toc-title{color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-size:9.2px; font-weight:600; margin-bottom:9px;}
+.toc a{display:block; padding:3.5px 0; color:var(--muted); border-left:2px solid var(--border); padding-left:10.5px; transition:color .15s ease, border-color .15s ease;}
+.toc a:hover{color:var(--text);}
+.toc a.sub{padding-left:19.25px;}
+.toc a.active{color:var(--accent); border-left-color:var(--accent); font-weight:500;}
 @keyframes fadeInUp{from{opacity:0; transform:translateY(8.4px);} to{opacity:1; transform:none;}}
 @media (prefers-reduced-motion: reduce){ main{animation:none;} }
 
@@ -126,7 +132,7 @@ th{background:var(--surface-2); font-weight:600; color:var(--muted); font-size:1
 mark{background:var(--accent-soft); color:var(--accent); border-radius:3.15px; padding:0 2.1px;}
 
 body{overflow-x:hidden;}
-@media (max-width:980px){ main{padding:33.6px 28.8px 120px;} }
+@media (max-width:980px){ .toc{display:none;} main{padding:33.6px 28.8px 120px;} }
 @media (max-width:760px){
   .topbar{gap:6px; padding:0 10px; height:auto; min-height:64px;}
   .brand{gap:6px;}

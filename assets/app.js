@@ -99,6 +99,43 @@
     if(href === here) l.classList.add('active');
   });
 
+  // Build "On this page" from this page's own headings, and highlight the
+  // one currently in view as the user scrolls.
+  var tocPanel = document.getElementById('tocPanel');
+  if(tocPanel){
+    var headings = Array.prototype.slice.call(document.querySelectorAll('main h2, main h3'));
+    if(headings.length){
+      var title = document.createElement('div');
+      title.className = 'toc-title';
+      title.textContent = 'On this page';
+      tocPanel.appendChild(title);
+      var tocLinks = {};
+      headings.forEach(function(h){
+        if(!h.id){ h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        if(h.tagName === 'H3') a.className = 'sub';
+        tocPanel.appendChild(a);
+        tocLinks[h.id] = a;
+      });
+      function setActiveToc(id){
+        Object.keys(tocLinks).forEach(function(k){
+          tocLinks[k].classList.toggle('active', k === id);
+        });
+      }
+      try{
+        var observer = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){ setActiveToc(entry.target.id); }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+        headings.forEach(function(h){ observer.observe(h); });
+      }catch(e){}
+      setActiveToc(headings[0].id);
+    }
+  }
+
   // In-page search: filter/highlight this page's content only
   var searchInput = document.getElementById('searchInput');
   var allMarks = [];
