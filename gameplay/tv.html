@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<title>Time &amp; Weather Voting · Mokoko! Community Wiki</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="manifest" href="../assets/manifest.json">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mokoko!">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="eyebrow">Gameplay</div>
+    <h1>Time &amp; Weather Voting</h1>
+    <p class="lede">Vote with other players to change the time of day or weather across the server.</p>
+
+<h2>How it works</h2>
+<p>Use <code class="inline">/tv</code> followed by a time or weather option to start a vote. Once a vote is active, players can approve or reject the proposed change.</p>
+
+<h2>Starting a vote</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td><code class="inline">/tv day</code></td><td>Start a vote to change the time to day</td></tr>
+  <tr><td><code class="inline">/tv night</code></td><td>Start a vote to change the time to night</td></tr>
+  <tr><td><code class="inline">/tv storm</code></td><td>Start a vote to change the weather to a storm</td></tr>
+  <tr><td><code class="inline">/tv clear</code></td><td>Start a vote to clear the weather</td></tr>
+</table>
+</div>
+
+<h2>Voting</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td><code class="inline">/tv si</code></td><td>Vote in favor of the current proposal</td></tr>
+  <tr><td><code class="inline">/tv false</code></td><td>Vote against the current proposal</td></tr>
+</table>
+</div>
+
+<h2>Available options</h2>
+<ul>
+  <li><strong>Day</strong> — Changes the server time to daytime.</li>
+  <li><strong>Night</strong> — Changes the server time to nighttime.</li>
+  <li><strong>Storm</strong> — Starts a storm.</li>
+  <li><strong>Clear</strong> — Clears the current weather.</li>
+</ul>
+
+    <div class="pagenav"><a class="pagenav-card prev" href="../fishing/index.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Land Claims</span></a><a class="pagenav-card next" href="../gameplay/enchantments.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Enchantments</span></a></div>
+  </main>
+
+  <aside class="toc" id="tocPanel"></aside>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script src="../assets/shell.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
