@@ -20,6 +20,7 @@
     var next = effectiveDark ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try{ localStorage.setItem('mokoko-theme', next); }catch(e){}
+<<<<<<< HEAD
     syncThemeColor();
   });
 
@@ -29,6 +30,10 @@
     });
   }
 
+=======
+  });
+
+>>>>>>> defdfb2a00981b5699719f69c80afdac13c0cda3
   var linksBtn = document.getElementById('linksBtn');
   var dropdown = document.getElementById('linksDropdown');
   if(linksBtn && dropdown){
@@ -81,6 +86,14 @@
       backdrop.classList.remove('open');
       document.body.classList.remove('menu-open');
     });
+<<<<<<< HEAD
+=======
+  }
+
+  // Mark active nav link by current filename (works with or without .html / trailing slash)
+  function normalize(seg){
+    return (seg || '').toLowerCase().replace(/\.html$/, '').replace(/\/$/, '') || 'index';
+>>>>>>> defdfb2a00981b5699719f69c80afdac13c0cda3
   }
 
   // Mark active nav link by current path (folder+filename, so index.html in
