@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t!=='dark'&&t!=='light'&&t!=='halloween'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<style>html{background:#171310}html[data-theme="light"]{background:#f7f2e9}html[data-theme="halloween"]{background:#0d0814}</style>
+<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}try{var t=localStorage.getItem('mokoko-theme');if(t!=='dark'&&t!=='light'&&t!=='halloween'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>Welcome to Mokoko! Community &middot; Mokoko! Community Wiki</title>
 <meta name="description" content="Guides, rules and server information for Mokoko!, a warm old-school Minecraft community. Join at play.mokoko.org.">
 <link rel="canonical" href="https://heyojayy-mk.pages.dev/">
@@ -21,6 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="assets/style.css">
+<noscript><style>.page-loader{display:none !important}</style></noscript>
 <link rel="preload" href="assets/shell.js" as="script">
 <link rel="preload" href="assets/app.js" as="script">
 <link rel="preload" href="assets/icon-192.png" as="image">
@@ -28,6 +30,34 @@
 <script src="assets/app.js" defer></script>
 </head>
 <body class="home">
+
+<div class="page-loader" id="pageLoader" aria-hidden="true">
+  <div class="page-loader__top">
+    <span class="page-loader__tag"><span aria-hidden="true">&#10022;</span> Mokoko! Wiki</span>
+    <span class="page-loader__tag page-loader__tag--aside">Community guides &middot; 2026</span>
+  </div>
+  <div class="page-loader__center">
+    <span class="page-loader__mark"><img src="assets/icon-192.png" alt=""></span>
+    <span class="page-loader__word">Mokoko<span>!</span></span>
+    <span class="page-loader__role">A quieter kind of SMP</span>
+  </div>
+  <div class="page-loader__bottom">
+    <div class="page-loader__meta">
+      <span>Preparing the wiki</span>
+      <span data-loader-count>000</span>
+    </div>
+    <div class="page-loader__bar" aria-hidden="true"><span data-loader-progress></span></div>
+  </div>
+</div>
+<script>
+  window.setTimeout(function(){
+    var loader = document.getElementById('pageLoader');
+    if(loader && !loader.classList.contains('is-done')){
+      loader.classList.add('is-done');
+      document.body.classList.remove('is-loading');
+    }
+  }, 6500);
+</script>
 
 <div id="topbarSlot"></div>
 

@@ -55,10 +55,13 @@ MOKOKO_WIKI.applyTheme('halloween');
 MOKOKO_WIKI.applyTheme('light');
 ```
 
-The site also uses progressive motion: page entrances, scroll reveals, card
-hover effects and a circular theme wipe from the theme button. Everything
-respects `prefers-reduced-motion`, and `MOKOKO_WIKI.revealAll()` reveals any
-content still waiting below the fold.
+The site also uses progressive motion: page entrances, a soft fade between
+internal pages, scroll reveals, card hover effects and a circular theme wipe
+from the theme button. Reveals reset once they leave the bottom of the viewport
+while scrolling up, so the same section fades in again on the next pass. The
+welcome page has a short branded loading screen; content pages use the lighter
+page veil. Everything respects `prefers-reduced-motion`, and
+`MOKOKO_WIKI.revealAll()` reveals any content still waiting below the fold.
 
 The topbar and sidebar labels live in `assets/shell.js`. Events and FAQ are
 currently marked **Soon** in the sidebar and link to dedicated coming-soon

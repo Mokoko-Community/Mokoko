@@ -20,6 +20,15 @@ var FEATURES = {
 (function(){
   var root = document.documentElement;
 
+  // Let each page start at its own top instead of briefly restoring the
+  // previous document's scroll position. Hash links still resolve normally.
+  if('scrollRestoration' in history){
+    try{ history.scrollRestoration = 'manual'; }catch(e){}
+  }
+  if(!location.hash){
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+
   var THEMES = {
     dark:      { name: "Dark",      meta: "#171310" },
     light:     { name: "Light",     meta: "#F7F2E9" },
@@ -151,6 +160,90 @@ var FEATURES = {
     catch(e){ return false; }
   }
 
+  // ---- Welcome-page loading screen ------------------------------------------
+  // Only index.html includes #pageLoader. It covers the first paint (and the
+  // page-entrance animations underneath), then lifts away once the document
+  // and fonts are ready. With reduced motion, CSS hides it immediately.
+  function setupPageLoader(){
+    var loader = document.getElementById('pageLoader');
+    if(!loader || loader.classList.contains('is-done')) return;
+    if(prefersReducedMotion()){
+      loader.classList.add('is-done');
+      return;
+    }
+
+    var progressBar = loader.querySelector('[data-loader-progress]');
+    var progressCount = loader.querySelector('[data-loader-count]');
+    var started = performance.now();
+    var minTime = 900;
+    var loaded = document.readyState === 'complete';
+    var fontsDone = false;
+    var finished = false;
+
+    document.body.classList.add('is-loading');
+
+    function setProgress(value){
+      var pct = Math.max(0, Math.min(100, Math.round(value * 100)));
+      if(progressBar) progressBar.style.transform = 'scaleX(' + (pct / 100) + ')';
+      if(progressCount) progressCount.textContent = ('00' + pct).slice(-3);
+    }
+
+    function finish(force){
+      if(finished) return;
+
+      var elapsed = performance.now() - started;
+      if(!force && elapsed < minTime){
+        window.setTimeout(function(){ finish(false); }, minTime - elapsed);
+        return;
+      }
+      if(!force && (!loaded || !fontsDone)) return;
+
+      finished = true;
+      setProgress(1);
+      document.body.classList.remove('is-loading');
+      if(!location.hash){
+        try{ window.scrollTo(0, 0); }catch(e){}
+      }
+      loader.classList.add('is-done');
+      loader.setAttribute('aria-hidden', 'true');
+      window.setTimeout(function(){ loader.setAttribute('hidden', ''); }, 1100);
+    }
+
+    function tick(){
+      if(finished) return;
+      var elapsed = performance.now() - started;
+      var timeProgress = Math.min(elapsed / minTime, 1);
+      var value = Math.min(0.94, 0.05 + timeProgress * 0.86);
+
+      if(loaded && fontsDone) value = Math.max(value, 0.96);
+      if(elapsed >= minTime && loaded && fontsDone){
+        setProgress(1);
+        finish(false);
+        return;
+      }
+      setProgress(value);
+      window.requestAnimationFrame(tick);
+    }
+
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){ fontsDone = true; finish(false); },
+        function(){ fontsDone = true; finish(false); });
+    }else{
+      fontsDone = true;
+    }
+
+    if(loaded){
+      finish(false);
+    }else{
+      window.addEventListener('load', function(){ loaded = true; finish(false); }, { once: true });
+    }
+
+    setProgress(0.04);
+    window.requestAnimationFrame(tick);
+    // Never leave the welcome page behind a curtain if a font or asset stalls.
+    window.setTimeout(function(){ finish(true); }, 6500);
+  }
+
   function pulseThemeButton(){
     if(prefersReducedMotion()) return;
     var btn = document.getElementById('themeBtn');
@@ -220,6 +313,8 @@ var FEATURES = {
 
   var themeBtn = document.getElementById('themeBtn');
   if(themeBtn) themeBtn.addEventListener('click', cycleTheme);
+
+  setupPageLoader();
 
   // Solidify the topbar once the page moves so the home hero stays cinematic.
   function syncScrolled(){
@@ -364,6 +459,9 @@ var FEATURES = {
   });
 
   // ---- Scroll-in motion -----------------------------------------------------
+  // Reveals are intentionally reversible: scrolling back up puts off-screen
+  // sections back into their hidden state, so scrolling down fades them in
+  // again. Elements above the viewport stay visible.
   var revealAll = null;
 
   function setupReveals(){
@@ -386,6 +484,7 @@ var FEATURES = {
           });
           return;
         }
+        if(el.classList.contains('lede')) return;
         if(/^(H2|H3|P|UL|OL|PRE|FIGURE)$/.test(el.tagName)
           || el.matches('.table-wrap, .callout, .pagenav, .coming-soon, .card')){
           targets.push(el);
@@ -393,40 +492,53 @@ var FEATURES = {
       });
     }
 
-    var viewport = window.innerHeight || document.documentElement.clientHeight || 0;
-    var pending = [];
-    targets.forEach(function(el){
-      var rect = el.getBoundingClientRect();
-      if(rect.bottom <= 0 || rect.top < viewport) return;
-      el.classList.add('reveal-pending');
-      pending.push(el);
-    });
-    if(!pending.length) return null;
+    if(!targets.length) return null;
 
-    var observer;
     function reveal(el, delay){
-      if(!el || !el.classList.contains('reveal-pending') || el.classList.contains('reveal-in')) return;
-      el.style.transitionDelay = delay + 'ms';
+      if(!el || !el.classList.contains('reveal-pending')) return;
+      el.style.transitionDelay = (delay || 0) + 'ms';
       el.classList.add('reveal-in');
-      if(observer) observer.unobserve(el);
-      setTimeout(function(){
-        el.classList.remove('reveal-pending', 'reveal-in');
-        el.style.transitionDelay = '';
-      }, 720 + delay);
     }
 
-    observer = new IntersectionObserver(function(entries){
+    var observer = new IntersectionObserver(function(entries){
       var visible = entries.filter(function(entry){ return entry.isIntersecting; });
       visible.sort(function(a, b){ return a.boundingClientRect.top - b.boundingClientRect.top; });
       visible.forEach(function(entry, index){
         reveal(entry.target, Math.min(index * 45, 240));
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.08 });
 
-    pending.forEach(function(el){
+    targets.forEach(function(el){
+      el.classList.add('reveal-pending');
       try{ observer.observe(el); }
       catch(e){ el.classList.remove('reveal-pending'); }
     });
+
+    // Reset only fully off-screen content, and only while moving upwards.
+    // That is what makes the same section fade in again on the next pass.
+    var lastY = window.scrollY || window.pageYOffset || 0;
+    var scrollTicking = false;
+    function resetBelowViewport(){
+      var viewport = window.innerHeight || document.documentElement.clientHeight || 0;
+      targets.forEach(function(el){
+        if(!el.classList.contains('reveal-in')) return;
+        if(el.getBoundingClientRect().top >= viewport){
+          el.style.transitionDelay = '0ms';
+          el.classList.remove('reveal-in');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', function(){
+      if(scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(function(){
+        scrollTicking = false;
+        var y = window.scrollY || window.pageYOffset || 0;
+        if(y < lastY - 2) resetBelowViewport();
+        lastY = y;
+      });
+    }, { passive: true });
 
     document.addEventListener('focusin', function(e){
       var el = e.target && e.target.closest ? e.target.closest('.reveal-pending') : null;
@@ -434,7 +546,7 @@ var FEATURES = {
     });
 
     return function(){
-      pending.forEach(function(el){ reveal(el, 0); });
+      targets.forEach(function(el){ reveal(el, 0); });
     };
   }
 
@@ -559,6 +671,47 @@ var FEATURES = {
     });
   }
 
+  // ---- Soft page-to-page fade ----------------------------------------------
+  function setupPageTransitions(){
+    if(prefersReducedMotion()) return;
+
+    document.addEventListener('click', function(e){
+      if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if(!link) return;
+      if(link.target && link.target !== '_self') return;
+      if(link.hasAttribute('download') || link.hasAttribute('data-no-transition')) return;
+
+      var raw = link.getAttribute('href');
+      if(!raw || raw.charAt(0) === '#') return;
+
+      var url;
+      try{ url = new URL(link.href, location.href); }catch(err){ return; }
+      if(url.origin !== location.origin) return;
+      if(url.pathname === location.pathname && url.search === location.search){
+        if(url.hash) return;
+        if(url.href === location.href) return;
+      }
+
+      if(document.body.classList.contains('is-leaving')){
+        e.preventDefault();
+        return;
+      }
+
+      e.preventDefault();
+      document.body.classList.add('is-leaving');
+      window.setTimeout(function(){ window.location.href = link.href; }, 190);
+      // If the browser refuses the navigation, do not leave the page covered.
+      window.setTimeout(function(){ document.body.classList.remove('is-leaving'); }, 4000);
+    });
+
+    // Returning through the back/forward cache must not restore the curtain.
+    window.addEventListener('pageshow', function(){
+      document.body.classList.remove('is-leaving');
+    });
+  }
+
+  setupPageTransitions();
   buildOutline();
   addDocFooter();
   syncScrollableTables();
