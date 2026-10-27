@@ -1,4 +1,4 @@
-const CACHE_NAME = "mokoko-wiki-v9";
+const CACHE_NAME = "mokoko-wiki-v10";
 const CORE_ASSETS = [
   "/", "/index.html",
   "/getting-started/welcome.html", "/getting-started/joining.html", "/getting-started/rules.html",
@@ -27,20 +27,33 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Cloudflare Pages redirects ".html" URLs to their clean equivalent. When a
+// redirected response is cached and later returned to a navigation request the
+// browser rejects it with net::ERR_FAILED, so strip the redirect flag first.
+function cleanResponse(response){
+  if(!response || !response.redirected) return response;
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
+          const clean = cleanResponse(response);
+          if (clean && clean.status === 200) {
+            const copy = clean.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
-          return response;
+          return clean;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
+        .catch(() => cached ? cleanResponse(cached) : Response.error());
+      return cached ? cleanResponse(cached) : networkFetch;
     })
   );
 });
