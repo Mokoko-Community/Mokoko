@@ -674,6 +674,16 @@ var FEATURES = {
   function setupPageTransitions(){
     if(prefersReducedMotion()) return;
 
+    // The fade curtain is pointer-events:none so it never changes the mouse
+    // cursor (hand -> arrow) during the hand-off. Stop any second click at the
+    // capture phase instead; the first click has already scheduled navigation.
+    document.addEventListener('click', function(e){
+      if(document.body.classList.contains('is-leaving')){
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
     document.addEventListener('click', function(e){
       if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
