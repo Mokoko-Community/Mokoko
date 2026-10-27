@@ -1,1 +1,52 @@
-# Mokoko
+# Mokoko! Community Wiki
+
+A small static documentation site for the **Mokoko! Community** Minecraft server.
+
+## Structure
+
+```
+assets/        shared CSS, JS, logo, icons
+getting-started/
+gameplay/
+fishing/
+tycoon/
+community/
+index.html     welcome page (served at /)
+_redirects     Cloudflare Pages redirect: old welcome URL -> /
+sw.js          service worker (offline cache)
+```
+
+The welcome content lives at `/` (`index.html`). The old
+`/getting-started/welcome.html` URL redirects to the root, so the main page URL
+stays `https://heyojayy-mk.pages.dev/`.
+
+Every content page loads `assets/style.css`, the shared topbar/sidebar from
+`assets/shell.js`, and the shared behaviour from `assets/app.js`.
+
+## Custom themes
+
+Light and dark are built in. A **Halloween** theme is included as an optional
+custom feature and can be turned on or off entirely in code.
+
+Open `assets/app.js` and look at the `FEATURES` block near the top:
+
+```js
+var FEATURES = {
+  halloweenTheme: true,     // Halloween theme + theme-button cycle
+  spookyDecorations: true,  // Cobwebs and bats while Halloween is active
+  themeToast: true          // Small confirmation toast on theme change
+};
+```
+
+- Set `halloweenTheme: false` to remove Halloween from the theme cycle.
+- Set `spookyDecorations: false` to keep the Halloween palette but hide the
+  cobwebs and bats.
+- The topbar theme button now cycles **Light → Dark → Halloween**. The choice is
+  saved in `localStorage` under `mokoko-theme`.
+
+You can also preview themes from the browser console:
+
+```js
+MOKOKO_WIKI.applyTheme('halloween');
+MOKOKO_WIKI.applyTheme('light');
+```

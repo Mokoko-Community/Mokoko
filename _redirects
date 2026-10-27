@@ -1,0 +1,2 @@
+# Cloudflare Pages redirect: keep the wiki's main URL at the root.
+/getting-started/welcome.html / 301

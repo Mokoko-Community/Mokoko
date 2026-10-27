@@ -1,27 +1,205 @@
+/* ============================================================================
+   Mokoko! Community Wiki — shared behaviour
+   ============================================================================
+
+   CUSTOM FEATURES
+   ----------------------------------------------------------------------------
+   Flip these switches to turn optional features on or off. Everything is
+   handled here, so no other files need to change.
+
+     halloweenTheme    – adds "halloween" as a third theme + theme-button cycle
+     spookyDecorations – cobwebs and bats while the Halloween theme is active
+     themeToast        – little confirmation toast when switching themes
+   ========================================================================== */
+var FEATURES = {
+  halloweenTheme: true,
+  spookyDecorations: true,
+  themeToast: true
+};
+
 (function(){
-  function syncThemeColor(){
-    var meta = document.getElementById('themeColorMeta');
-    if(!meta) return;
-    var root = document.documentElement;
-    var current = root.getAttribute('data-theme');
-    var prefersDark = false;
-    try{ prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){}
-    var isDark = current === 'dark' || (!current && prefersDark);
-    meta.setAttribute('content', isDark ? '#18191C' : '#FAF9F6');
+  var root = document.documentElement;
+
+  var THEMES = {
+    light:     { name: "Light",     meta: "#FAF9F6" },
+    dark:      { name: "Dark",      meta: "#18191C" },
+    halloween: { name: "Halloween", meta: "#0C0812" }
+  };
+
+  var ICONS = {
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    halloween: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.3C8 6.3 4.8 8.5 4.8 11.4s3.2 5.1 7.2 5.1 7.2-2.2 7.2-5.1S16 6.3 12 6.3Z"/><path d="M12 6.3V3.8"/><path d="M10.4 3.8c.9.2 1.5.7 1.8 1.4"/><path d="M8.8 10.8h.01M15.2 10.8h.01"/><path d="M9.2 13.8c.8.7 1.7 1 2.8 1s2-.3 2.8-1"/><path d="M8 7.1c-1.2.9-1.9 2.2-1.9 3.8s.7 2.9 1.9 3.8M16 7.1c1.2.9 1.9 2.2 1.9 3.8s-.7 2.9-1.9 3.8"/></svg>'
+  };
+
+  var BAT_SVG = '<svg viewBox="0 0 64 32" fill="currentColor" aria-hidden="true"><path d="M32 10.2c-1.8-3.4-5.4-6.1-9.3-6.5 2.5 2.4 3.1 5.5 2.2 8.5-4.6-3.5-10.7-4.3-15.7-2.2 4.6 1.4 7.7 4.9 8.7 9.5 3.2-.9 6.3-.4 8.9 1.4 1.9-2.2 3.6-3.6 5.2-4.2 1.6.6 3.3 2 5.2 4.2 2.6-1.8 5.7-2.3 8.9-1.4 1-4.6 4.1-8.1 8.7-9.5-5-2.1-11.1-1.3-15.7 2.2-.9-3-.3-6.1 2.2-8.5-3.9.4-7.5 3.1-9.3 6.5Z"/></svg>';
+
+  function cobweb(cls){
+    return '<svg class="web ' + cls + '" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">'
+      + '<path d="M0 0 150 34M0 0 126 86M0 0 82 128M0 0 36 144M0 0 6 150"/>'
+      + '<path d="M24 6Q17 17 6 24"/>'
+      + '<path d="M47 11Q35 34 12 47"/>'
+      + '<path d="M72 18Q54 55 19 72"/>'
+      + '<path d="M101 26Q75 78 27 103"/>'
+      + '<path d="M133 36Q97 105 38 135"/>'
+      + '</svg>';
   }
-  syncThemeColor();
+
+  var SPOOKY_HTML = cobweb("web-tl") + cobweb("web-tr")
+    + '<div class="bat bat-1">' + BAT_SVG + '</div>'
+    + '<div class="bat bat-2">' + BAT_SVG + '</div>'
+    + '<div class="bat bat-3">' + BAT_SVG + '</div>';
+
+  function readStoredTheme(){
+    try{
+      var t = localStorage.getItem('mokoko-theme');
+      return (t === 'dark' || t === 'light' || t === 'halloween') ? t : null;
+    }catch(e){ return null; }
+  }
+
+  function storeTheme(theme){
+    try{ localStorage.setItem('mokoko-theme', theme); }catch(e){}
+  }
+
+  function systemTheme(){
+    try{
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }catch(e){ return 'light'; }
+  }
+
+  function themeOrder(){
+    return FEATURES.halloweenTheme ? ['light', 'dark', 'halloween'] : ['light', 'dark'];
+  }
+
+  function isThemeAvailable(theme){
+    return !!THEMES[theme] && (theme !== 'halloween' || FEATURES.halloweenTheme);
+  }
+
+  function currentTheme(){
+    var attr = root.getAttribute('data-theme');
+    if(isThemeAvailable(attr)) return attr;
+    var stored = readStoredTheme();
+    if(isThemeAvailable(stored)) return stored;
+    return systemTheme();
+  }
+
+  function syncThemeColor(theme){
+    var meta = document.getElementById('themeColorMeta');
+    if(meta) meta.setAttribute('content', (THEMES[theme] || THEMES.light).meta);
+  }
+
+  function updateThemeButton(theme){
+    var btn = document.getElementById('themeBtn');
+    if(!btn) return;
+    var order = themeOrder();
+    var idx = order.indexOf(theme);
+    var next = order[(idx + 1) % order.length];
+    btn.innerHTML = ICONS[theme] || ICONS.light;
+    btn.classList.toggle('theme-halloween', theme === 'halloween');
+    btn.setAttribute('aria-label', 'Theme: ' + THEMES[theme].name + '. Click for ' + THEMES[next].name + '.');
+    btn.title = 'Theme: ' + THEMES[theme].name + ' — click for ' + THEMES[next].name;
+  }
+
+  function syncSpookyDecor(theme){
+    var decor = document.getElementById('spookyDecor');
+    var show = FEATURES.halloweenTheme && FEATURES.spookyDecorations && theme === 'halloween';
+
+    if(!show){
+      if(decor) decor.remove();
+      return;
+    }
+    if(decor) return;
+
+    decor = document.createElement('div');
+    decor.id = 'spookyDecor';
+    decor.className = 'spooky-decor';
+    decor.setAttribute('aria-hidden', 'true');
+    decor.innerHTML = SPOOKY_HTML;
+    document.body.appendChild(decor);
+  }
+
+  function showThemeToast(theme){
+    if(!FEATURES.themeToast) return;
+
+    var el = document.getElementById('themeToast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'themeToast';
+      el.className = 'theme-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+
+    el.textContent = theme === 'halloween'
+      ? 'Happy Halloween! 🎃'
+      : THEMES[theme].name + ' mode';
+
+    el.classList.add('show');
+    clearTimeout(el._hideTimer);
+    el._hideTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+  }
+
+  function applyTheme(theme, opts){
+    opts = opts || {};
+    if(!THEMES[theme]) theme = 'light';
+
+    root.setAttribute('data-theme', theme);
+    if(opts.persist !== false) storeTheme(theme);
+
+    syncThemeColor(theme);
+    updateThemeButton(theme);
+    syncSpookyDecor(theme);
+  }
+
+  function prefersReducedMotion(){
+    try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    catch(e){ return false; }
+  }
+
+  function cycleTheme(){
+    var order = themeOrder();
+    var current = currentTheme();
+    var idx = order.indexOf(current);
+    var next = idx < 0 ? order[0] : order[(idx + 1) % order.length];
+
+    if(document.startViewTransition && !prefersReducedMotion()){
+      var transition = document.startViewTransition(function(){ applyTheme(next); });
+      // Show the toast after the cross-fade so it isn't captured in the
+      // transition snapshot.
+      if(transition && transition.finished){
+        transition.finished.finally(function(){ showThemeToast(next); });
+      }else{
+        showThemeToast(next);
+      }
+    }else{
+      applyTheme(next);
+      showThemeToast(next);
+    }
+  }
+
+  // ---- Theme bootstrap ------------------------------------------------------
+  // If someone turns the Halloween feature off in code, don't leave a stale
+  // Halloween preference behind in their browser.
+  var stored = readStoredTheme();
+  if(stored === 'halloween' && !FEATURES.halloweenTheme){
+    try{ localStorage.removeItem('mokoko-theme'); }catch(e){}
+    stored = null;
+  }
+  applyTheme(stored || systemTheme(), { persist: false });
 
   var themeBtn = document.getElementById('themeBtn');
-  themeBtn.addEventListener('click', function(){
-    var root = document.documentElement;
-    var current = root.getAttribute('data-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var effectiveDark = current === 'dark' || (!current && prefersDark);
-    var next = effectiveDark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try{ localStorage.setItem('mokoko-theme', next); }catch(e){}
-    syncThemeColor();
-  });
+  if(themeBtn) themeBtn.addEventListener('click', cycleTheme);
+
+  // Follow the OS preference while the visitor hasn't picked a theme manually.
+  try{
+    var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemThemeChange = function(){
+      if(!readStoredTheme()) applyTheme(systemTheme(), { persist: false });
+    };
+    if(darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemThemeChange);
+    else if(darkQuery.addListener) darkQuery.addListener(onSystemThemeChange);
+  }catch(e){}
 
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){
@@ -29,6 +207,7 @@
     });
   }
 
+  // ---- Header links dropdown ------------------------------------------------
   var linksBtn = document.getElementById('linksBtn');
   var dropdown = document.getElementById('linksDropdown');
   if(linksBtn && dropdown){
@@ -48,36 +227,43 @@
     });
   }
 
+  // ---- Sidebar --------------------------------------------------------------
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
   var backdrop = document.getElementById('sidebarBackdrop');
+
   function isMobile(){
     try { return window.matchMedia('(max-width:760px)').matches; }
     catch(e){ return window.innerWidth <= 760; }
   }
-  menuBtn.addEventListener('click', function(){
-    menuBtn.classList.toggle('active');
-    if(isMobile()){
-      var willOpen = !sidebar.classList.contains('open');
-      sidebar.classList.toggle('open');
-      if(backdrop) backdrop.classList.toggle('open');
-      document.body.classList.toggle('menu-open', willOpen);
-    } else {
-      document.body.classList.toggle('sidebar-collapsed');
-    }
-  });
-  sidebar.addEventListener('click', function(e){
-    if(e.target.closest('a')){
-      sidebar.classList.remove('open');
-      menuBtn.classList.remove('active');
-      if(backdrop) backdrop.classList.remove('open');
-      document.body.classList.remove('menu-open');
-    }
-  });
+
+  if(menuBtn && sidebar){
+    menuBtn.addEventListener('click', function(){
+      menuBtn.classList.toggle('active');
+      if(isMobile()){
+        var willOpen = !sidebar.classList.contains('open');
+        sidebar.classList.toggle('open');
+        if(backdrop) backdrop.classList.toggle('open');
+        document.body.classList.toggle('menu-open', willOpen);
+      } else {
+        document.body.classList.toggle('sidebar-collapsed');
+      }
+    });
+
+    sidebar.addEventListener('click', function(e){
+      if(e.target.closest('a')){
+        sidebar.classList.remove('open');
+        menuBtn.classList.remove('active');
+        if(backdrop) backdrop.classList.remove('open');
+        document.body.classList.remove('menu-open');
+      }
+    });
+  }
+
   if(backdrop){
     backdrop.addEventListener('click', function(){
-      sidebar.classList.remove('open');
-      menuBtn.classList.remove('active');
+      if(sidebar) sidebar.classList.remove('open');
+      if(menuBtn) menuBtn.classList.remove('active');
       backdrop.classList.remove('open');
       document.body.classList.remove('menu-open');
     });
@@ -99,10 +285,10 @@
     if(href === here) l.classList.add('active');
   });
 
-
-  // In-page search: filter/highlight this page's content only
+  // ---- In-page search: filter/highlight this page's content only ------------
   var searchInput = document.getElementById('searchInput');
   var allMarks = [];
+
   function clearMarks(){
     allMarks.forEach(function(m){
       var parent = m.parentNode;
@@ -112,6 +298,7 @@
     });
     allMarks = [];
   }
+
   function doSearch(q){
     clearMarks();
     if(!q || q.length < 2) return;
@@ -144,6 +331,7 @@
     });
     if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
   }
+
   var debounceT;
   if(searchInput){
     searchInput.addEventListener('input', function(){
@@ -158,4 +346,12 @@
       }
     });
   }
+
+  // Handy for tweaking the custom theme live from the browser console:
+  //   MOKOKO_WIKI.applyTheme('halloween')
+  window.MOKOKO_WIKI = {
+    features: FEATURES,
+    applyTheme: applyTheme,
+    themes: THEMES
+  };
 })();

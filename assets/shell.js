@@ -4,7 +4,7 @@
   // correctly no matter which page injects this file (every content page is 1 folder deep).
   var NAV = [
     { group: "Getting Started", items: [
-      { href: "getting-started/welcome.html", label: "Welcome", icon: '<path d="M3 11l9-8 9 8"/><path d="M9 22V12h6v10"/>' },
+      { href: "/", label: "Welcome", icon: '<path d="M3 11l9-8 9 8"/><path d="M9 22V12h6v10"/>' },
       { href: "getting-started/joining.html", label: "Joining the Server", icon: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>' },
       { href: "getting-started/rules.html", label: "Server Rules", icon: '<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/>' }
     ]},
@@ -40,8 +40,8 @@
     { label: "Vote \u2014 minecraftservers.org", href: "https://minecraftservers.org/vote/692405" }
   ];
 
-  // Every content page lives exactly one folder deep (e.g. /fishing/index.html),
-  // so "../" always reaches the site root from any page that loads this file.
+  // Content pages live one folder deep (e.g. /fishing/index.html); the welcome
+  // page is the site root. "../" reaches the root correctly from both.
   var ROOT = "../";
 
   function icon(d){
@@ -53,7 +53,7 @@
     + '  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">'
     + '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ham-line l1" x1="3" y1="6" x2="21" y2="6"/><line class="ham-line l2" x1="3" y1="12" x2="21" y2="12"/><line class="ham-line l3" x1="3" y1="18" x2="21" y2="18"/></svg>'
     + '  </button>'
-    + '  <a class="brand" href="' + ROOT + 'getting-started/welcome.html">'
+    + '  <a class="brand" href="/">'
     + '    <div class="logo-mark"><img src="' + ROOT + 'assets/logo.png" alt="Mokoko!"></div>'
     + '    <div class="brand-text">'
     + '      <div class="brand-name"><span class="brand-hl">Mokoko!</span> Community</div>'
@@ -85,7 +85,8 @@
   function sidebarInner(){
     return NAV.map(function(g){
       var items = g.items.map(function(it){
-        return '<a class="navlink" href="'+ROOT+it.href+'">'+icon(it.icon)+'<span>'+it.label+'</span></a>';
+        var href = it.href.charAt(0) === '/' ? it.href : ROOT + it.href;
+        return '<a class="navlink" href="'+href+'">'+icon(it.icon)+'<span>'+it.label+'</span></a>';
       }).join('');
       return '<div class="navgroup"><div class="navgroup-title">'+g.group+'</div>'+items+'</div>';
     }).join('');

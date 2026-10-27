@@ -1,10 +1,11 @@
-const CACHE_NAME = "mokoko-wiki-v3";
+const CACHE_NAME = "mokoko-wiki-v5";
 const CORE_ASSETS = [
-  "/index.html",
+  "/", "/index.html",
   "/getting-started/welcome.html", "/getting-started/joining.html", "/getting-started/rules.html",
   "/gameplay/survival.html", "/gameplay/economy.html", "/gameplay/claims.html",
-  "/gameplay/enchantments.html", "/gameplay/limits.html",
+  "/gameplay/enchantments.html", "/gameplay/limits.html", "/gameplay/tv.html",
   "/fishing/index.html", "/fishing/selling.html", "/fishing/augments.html", "/fishing/baits.html",
+  "/tycoon/restaurant-tycoon.html",
   "/community/ranks.html", "/community/events.html", "/community/faq.html",
   "/assets/style.css", "/assets/shell.js", "/assets/app.js", "/assets/logo.png", "/assets/manifest.json",
   "/assets/icon-192.png", "/assets/icon-512.png"

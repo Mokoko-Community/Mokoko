@@ -2,7 +2,7 @@
   "name": "Mokoko! Community Wiki",
   "short_name": "Mokoko!",
   "description": "Server info, rules, ranks, enchantments and limits for the Mokoko! Community Minecraft server.",
-  "start_url": "/getting-started/welcome.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
