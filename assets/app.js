@@ -230,44 +230,86 @@ var FEATURES = {
   // ---- Sidebar --------------------------------------------------------------
   var menuBtn = document.getElementById('menuBtn');
   var sidebar = document.getElementById('sidebar');
+  var sidebarClose = document.getElementById('sidebarClose');
   var backdrop = document.getElementById('sidebarBackdrop');
+  var main = document.querySelector('main');
 
   function isMobile(){
     try { return window.matchMedia('(max-width:760px)').matches; }
     catch(e){ return window.innerWidth <= 760; }
   }
 
+  function setMenuState(open, returnFocus){
+    if(!sidebar) return;
+
+    sidebar.classList.toggle('open', open);
+    if(backdrop) backdrop.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+
+    if(menuBtn){
+      menuBtn.classList.toggle('active', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    }
+
+    if(main) main.inert = open;
+    if(isMobile()) sidebar.inert = !open;
+    else sidebar.inert = false;
+    if(sidebarClose) sidebarClose.tabIndex = open ? 0 : -1;
+
+    if(open){
+      // Move focus into the drawer so keyboard users are not left behind it.
+      window.setTimeout(function(){
+        if(sidebarClose) sidebarClose.focus({preventScroll:true});
+      }, 30);
+    }else if(returnFocus && menuBtn){
+      menuBtn.focus({preventScroll:true});
+    }
+  }
+
+  function syncSidebarMode(){
+    if(!sidebar) return;
+    if(isMobile()){
+      sidebar.inert = !sidebar.classList.contains('open');
+      if(menuBtn) menuBtn.setAttribute('aria-expanded', sidebar.classList.contains('open') ? 'true' : 'false');
+    }else{
+      setMenuState(false, false);
+      sidebar.inert = false;
+      if(menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+      if(main) main.inert = false;
+    }
+  }
+
   if(menuBtn && sidebar){
     menuBtn.addEventListener('click', function(){
-      menuBtn.classList.toggle('active');
       if(isMobile()){
-        var willOpen = !sidebar.classList.contains('open');
-        sidebar.classList.toggle('open');
-        if(backdrop) backdrop.classList.toggle('open');
-        document.body.classList.toggle('menu-open', willOpen);
-      } else {
+        setMenuState(!sidebar.classList.contains('open'), false);
+      }else{
         document.body.classList.toggle('sidebar-collapsed');
       }
     });
 
     sidebar.addEventListener('click', function(e){
-      if(e.target.closest('a')){
-        sidebar.classList.remove('open');
-        menuBtn.classList.remove('active');
-        if(backdrop) backdrop.classList.remove('open');
-        document.body.classList.remove('menu-open');
-      }
+      if(e.target.closest('a')) setMenuState(false, false);
     });
   }
 
-  if(backdrop){
-    backdrop.addEventListener('click', function(){
-      if(sidebar) sidebar.classList.remove('open');
-      if(menuBtn) menuBtn.classList.remove('active');
-      backdrop.classList.remove('open');
-      document.body.classList.remove('menu-open');
-    });
+  if(sidebarClose){
+    sidebarClose.addEventListener('click', function(){ setMenuState(false, true); });
   }
+
+  if(backdrop){
+    backdrop.addEventListener('click', function(){ setMenuState(false, true); });
+  }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && sidebar && sidebar.classList.contains('open')){
+      setMenuState(false, true);
+    }
+  });
+
+  syncSidebarMode();
+  window.addEventListener('resize', syncSidebarMode);
 
   // Mark active nav link by current path (folder+filename, so index.html in
   // different folders doesn't collide). Works with or without .html / trailing slash.

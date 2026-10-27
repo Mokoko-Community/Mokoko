@@ -15,8 +15,15 @@
 <meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="preload" href="../assets/shell.js" as="script">
+<link rel="preload" href="../assets/app.js" as="script">
+<link rel="preload" href="../assets/logo.png" as="image">
+<script src="../assets/shell.js" defer></script>
+<script src="../assets/app.js" defer></script>
 </head>
 <body>
 
@@ -59,7 +66,5 @@
 </div>
 <div id="backdropSlot"></div>
 
-<script src="../assets/shell.js"></script>
-<script src="../assets/app.js"></script>
 </body>
 </html>

@@ -50,7 +50,7 @@
 
   var TOPBAR_HTML = ''
     + '<div class="topbar">'
-    + '  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">'
+    + '  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">'
     + '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ham-line l1" x1="3" y1="6" x2="21" y2="6"/><line class="ham-line l2" x1="3" y1="12" x2="21" y2="12"/><line class="ham-line l3" x1="3" y1="18" x2="21" y2="18"/></svg>'
     + '  </button>'
     + '  <a class="brand" href="/">'
@@ -92,13 +92,34 @@
     }).join('');
   }
 
-  var SIDEBAR_HTML = '<nav class="sidebar" id="sidebar">' + sidebarInner() + '</nav>';
+  var SIDEBAR_HTML = ''
+    + '<nav class="sidebar" id="sidebar" aria-label="Wiki navigation">'
+    + '  <div class="sidebar-head">'
+    + '    <a class="sidebar-brand" href="/">'
+    + '      <img src="' + ROOT + 'assets/logo.png" alt="">'
+    + '      <span class="sidebar-brand-text">'
+    + '        <span class="sidebar-brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
+    + '        <span class="sidebar-brand-sub">Browse the wiki</span>'
+    + '      </span>'
+    + '    </a>'
+    + '    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">'
+    + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    + '    </button>'
+    + '  </div>'
+    + '  <div class="sidebar-body">' + sidebarInner() + '</div>'
+    + '</nav>';
   var BACKDROP_HTML = '<div class="sidebar-backdrop" id="sidebarBackdrop"></div>';
 
   var topbarSlot = document.getElementById('topbarSlot');
   var sidebarSlot = document.getElementById('sidebarSlot');
   var backdropSlot = document.getElementById('backdropSlot');
+  var shell = document.querySelector('.shell');
   if(topbarSlot) topbarSlot.outerHTML = TOPBAR_HTML;
   if(sidebarSlot) sidebarSlot.outerHTML = SIDEBAR_HTML;
-  if(backdropSlot) backdropSlot.outerHTML = BACKDROP_HTML;
+  if(backdropSlot) backdropSlot.remove();
+
+  // The backdrop must live inside .shell's stacking context, otherwise it
+  // paints above the mobile drawer and blurs the navigation itself.
+  if(shell) shell.insertAdjacentHTML('afterbegin', BACKDROP_HTML);
+  else document.body.insertAdjacentHTML('beforeend', BACKDROP_HTML);
 })();
