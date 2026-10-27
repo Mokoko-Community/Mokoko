@@ -213,9 +213,8 @@ var FEATURES = {
       if(finished) return;
       var elapsed = performance.now() - started;
       var timeProgress = Math.min(elapsed / minTime, 1);
-      var value = Math.min(0.94, 0.05 + timeProgress * 0.86);
+      var value = Math.min(0.94, 0.05 + timeProgress * 0.89);
 
-      if(loaded && fontsDone) value = Math.max(value, 0.96);
       if(elapsed >= minTime && loaded && fontsDone){
         setProgress(1);
         finish(false);
