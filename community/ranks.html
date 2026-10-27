@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t==='dark'||t==='light'||t==='halloween'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t!=='dark'&&t!=='light'&&t!=='halloween'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>Ranks &amp; Perks · Mokoko! Community Wiki</title>
-<link rel="icon" href="../assets/logo.png">
+<link rel="icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../assets/manifest.json">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mokoko!">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<meta name="theme-color" id="themeColorMeta" content="#171310">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="preload" href="../assets/shell.js" as="script">
 <link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/logo.png" as="image">
+<link rel="preload" href="../assets/icon-192.png" as="image">
 <script src="../assets/shell.js" defer></script>
 <script src="../assets/app.js" defer></script>
 </head>
@@ -37,11 +37,12 @@
     <h1>Ranks &amp; Perks</h1>
     <p class="lede">The only premium ranks are handed out by staff based on your playtime and how much you help out &mdash; status here is about effort, not your wallet.</p>
 
+<h2>Rank tiers</h2>
 <div class="cards">
-  <div class="card"><h4>Ink</h4><p>Extra 4 sethomes &middot; extra 2 auctions &middot; extra player warp &middot; 8 total playershops &middot; extra 2 pv &middot; <code class="inline">/nick</code> &middot; <code class="inline">/feed</code> ($200/use) &middot; <code class="inline">/ender</code> &middot; <code class="inline">/workbench</code></p></div>
-  <div class="card"><h4>Tofu</h4><p>Extra 8 sethomes &middot; extra 4 auctions &middot; extra 2 pwarp &middot; 16 total player shops &middot; extra 4 pv &middot; <code class="inline">/condense</code> &middot; <code class="inline">/uncondense</code></p></div>
-  <div class="card"><h4>Cat</h4><p>Extra 12 sethomes &middot; extra 6 auctions &middot; extra 3 pwarp &middot; 24 total player shops &middot; extra 6 pv &middot; <code class="inline">/anvil</code> ($400/use) &middot; <code class="inline">/dispose</code></p></div>
-  <div class="card"><h4>Moko</h4><p>Extra 16 sethomes &middot; extra 8 auctions &middot; extra 4 pwarp &middot; 32 total playershops &middot; extra 8 pv &middot; <code class="inline">/heads</code> &middot; <code class="inline">/repair</code> ($800/use) &middot; <code class="inline">/glow</code> &middot; <code class="inline">/heal</code> ($300/use)</p></div>
+  <div class="card"><h3>Ink</h3><p>Extra 4 sethomes &middot; extra 2 auctions &middot; extra player warp &middot; 8 total playershops &middot; extra 2 pv &middot; <code class="inline">/nick</code> &middot; <code class="inline">/feed</code> ($200/use) &middot; <code class="inline">/ender</code> &middot; <code class="inline">/workbench</code></p></div>
+  <div class="card"><h3>Tofu</h3><p>Extra 8 sethomes &middot; extra 4 auctions &middot; extra 2 pwarp &middot; 16 total player shops &middot; extra 4 pv &middot; <code class="inline">/condense</code> &middot; <code class="inline">/uncondense</code></p></div>
+  <div class="card"><h3>Cat</h3><p>Extra 12 sethomes &middot; extra 6 auctions &middot; extra 3 pwarp &middot; 24 total player shops &middot; extra 6 pv &middot; <code class="inline">/anvil</code> ($400/use) &middot; <code class="inline">/dispose</code></p></div>
+  <div class="card"><h3>Moko</h3><p>Extra 16 sethomes &middot; extra 8 auctions &middot; extra 4 pwarp &middot; 32 total playershops &middot; extra 8 pv &middot; <code class="inline">/heads</code> &middot; <code class="inline">/repair</code> ($800/use) &middot; <code class="inline">/glow</code> &middot; <code class="inline">/heal</code> ($300/use)</p></div>
 </div>
 <div class="callout">Ranks are earned by playtime and helping out the community, and you keep upgrading the more you progress. Staff hand these out &mdash; they're never sold.</div>
 <h2>Quick FAQ</h2>
@@ -57,6 +58,7 @@
 <p>It's literally just a tip jar. If you love the server and want to help cover the hosting bills, you can donate at <a href="http://store.mokoko.org/">store.mokoko.org</a>. You get no in-game advantages for it &mdash; just a Discord donor role and a huge thank you from Mokoko.</p>
 
     <div class="pagenav"><a class="pagenav-card prev" href="../tycoon/restaurant-tycoon.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Restaurant Tycoon</span></a><a class="pagenav-card next" href="../community/events.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Events</span></a></div>
+  </main>
 </div>
 <div id="backdropSlot"></div>
 

@@ -21,9 +21,9 @@ var FEATURES = {
   var root = document.documentElement;
 
   var THEMES = {
-    light:     { name: "Light",     meta: "#FAF9F6" },
-    dark:      { name: "Dark",      meta: "#18191C" },
-    halloween: { name: "Halloween", meta: "#0C0812" }
+    dark:      { name: "Dark",      meta: "#171310" },
+    light:     { name: "Light",     meta: "#F7F2E9" },
+    halloween: { name: "Halloween", meta: "#0D0814" }
   };
 
   var ICONS = {
@@ -61,14 +61,8 @@ var FEATURES = {
     try{ localStorage.setItem('mokoko-theme', theme); }catch(e){}
   }
 
-  function systemTheme(){
-    try{
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }catch(e){ return 'light'; }
-  }
-
   function themeOrder(){
-    return FEATURES.halloweenTheme ? ['light', 'dark', 'halloween'] : ['light', 'dark'];
+    return FEATURES.halloweenTheme ? ['dark', 'light', 'halloween'] : ['dark', 'light'];
   }
 
   function isThemeAvailable(theme){
@@ -80,12 +74,12 @@ var FEATURES = {
     if(isThemeAvailable(attr)) return attr;
     var stored = readStoredTheme();
     if(isThemeAvailable(stored)) return stored;
-    return systemTheme();
+    return 'dark';
   }
 
   function syncThemeColor(theme){
     var meta = document.getElementById('themeColorMeta');
-    if(meta) meta.setAttribute('content', (THEMES[theme] || THEMES.light).meta);
+    if(meta) meta.setAttribute('content', (THEMES[theme] || THEMES.dark).meta);
   }
 
   function updateThemeButton(theme){
@@ -142,7 +136,7 @@ var FEATURES = {
 
   function applyTheme(theme, opts){
     opts = opts || {};
-    if(!THEMES[theme]) theme = 'light';
+    if(!THEMES[theme]) theme = 'dark';
 
     root.setAttribute('data-theme', theme);
     if(opts.persist !== false) storeTheme(theme);
@@ -186,20 +180,18 @@ var FEATURES = {
     try{ localStorage.removeItem('mokoko-theme'); }catch(e){}
     stored = null;
   }
-  applyTheme(stored || systemTheme(), { persist: false });
+  // Dark is the house style. Visitors can still cycle to Light or Halloween.
+  applyTheme(stored || 'dark', { persist: false });
 
   var themeBtn = document.getElementById('themeBtn');
   if(themeBtn) themeBtn.addEventListener('click', cycleTheme);
 
-  // Follow the OS preference while the visitor hasn't picked a theme manually.
-  try{
-    var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    var onSystemThemeChange = function(){
-      if(!readStoredTheme()) applyTheme(systemTheme(), { persist: false });
-    };
-    if(darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemThemeChange);
-    else if(darkQuery.addListener) darkQuery.addListener(onSystemThemeChange);
-  }catch(e){}
+  // Solidify the topbar once the page moves so the home hero stays cinematic.
+  function syncScrolled(){
+    document.body.classList.toggle('scrolled', window.scrollY > 14);
+  }
+  window.addEventListener('scroll', syncScrolled, { passive: true });
+  syncScrolled();
 
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){
@@ -215,15 +207,21 @@ var FEATURES = {
       e.stopPropagation();
       var isOpen = dropdown.classList.toggle('open');
       linksBtn.classList.toggle('active', isOpen);
+      linksBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
     document.addEventListener('click', function(e){
       if(!dropdown.contains(e.target) && e.target !== linksBtn){
         dropdown.classList.remove('open');
         linksBtn.classList.remove('active');
+        linksBtn.setAttribute('aria-expanded', 'false');
       }
     });
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape'){ dropdown.classList.remove('open'); linksBtn.classList.remove('active'); }
+      if(e.key === 'Escape'){
+        dropdown.classList.remove('open');
+        linksBtn.classList.remove('active');
+        linksBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
@@ -235,8 +233,8 @@ var FEATURES = {
   var main = document.querySelector('main');
 
   function isMobile(){
-    try { return window.matchMedia('(max-width:760px)').matches; }
-    catch(e){ return window.innerWidth <= 760; }
+    try { return window.matchMedia('(max-width:960px)').matches; }
+    catch(e){ return window.innerWidth <= 960; }
   }
 
   function setMenuState(open, returnFocus){
@@ -324,8 +322,146 @@ var FEATURES = {
   var here = normalize(location.pathname);
   document.querySelectorAll('.navlink').forEach(function(l){
     var href = normalize(l.getAttribute('href'));
-    if(href === here) l.classList.add('active');
+    if(href === here){
+      l.classList.add('active');
+      l.setAttribute('aria-current', 'page');
+    }
   });
+
+  // ---- On-page outline + shared document footer -----------------------------
+  function slugify(text){
+    return String(text || '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'section';
+  }
+
+  function buildOutline(){
+    if(document.body.classList.contains('home')) return;
+    var pageMain = document.querySelector('main');
+    if(!pageMain) return;
+
+    var headings = Array.prototype.slice.call(pageMain.querySelectorAll('h2, h3')).filter(function(h){
+      return !h.closest('.card, .callout, .home-card, .pagenav, .doc-footer');
+    });
+    if(headings.length < 2) return;
+
+    var aside = document.getElementById('tocPanel');
+    if(!aside){
+      aside = document.createElement('aside');
+      aside.className = 'toc';
+      aside.id = 'tocPanel';
+      aside.setAttribute('aria-label', 'On this page');
+      if(pageMain.parentNode) pageMain.parentNode.appendChild(aside);
+    }
+
+    var used = {};
+    headings.forEach(function(h){
+      var text = h.textContent.replace(/\s+/g, ' ').trim();
+      if(!text) return;
+      var base = slugify(text);
+      var id = base;
+      var n = 2;
+      while(used[id] || (document.getElementById(id) && document.getElementById(id) !== h)){
+        id = base + '-' + n++;
+      }
+      used[id] = true;
+      h.id = id;
+    });
+
+    aside.innerHTML = '<div class="toc-title">On this page</div><ul class="toc-list"></ul>';
+    var list = aside.querySelector('.toc-list');
+    var links = [];
+
+    headings.forEach(function(h){
+      if(!h.id) return;
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+      if(h.tagName === 'H3') a.className = 'sub';
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push({ link: a, heading: h });
+    });
+
+    if(!links.length) return;
+
+    var ticking = false;
+    function updateOutline(){
+      ticking = false;
+      var marker = window.scrollY + 120;
+      var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+      var active = atBottom ? links[links.length - 1] : links[0];
+      if(!atBottom){
+        links.forEach(function(item){
+          if(item.heading.getBoundingClientRect().top + window.scrollY <= marker) active = item;
+        });
+      }
+      links.forEach(function(item){
+        var on = item === active;
+        item.link.classList.toggle('active', on);
+        if(on) item.link.setAttribute('aria-current', 'location');
+        else item.link.removeAttribute('aria-current');
+      });
+    }
+
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateOutline);
+    }, { passive: true });
+
+    updateOutline();
+  }
+
+  function addDocFooter(){
+    if(document.body.classList.contains('home')) return;
+    var pageMain = document.querySelector('main');
+    if(!pageMain || pageMain.querySelector('.doc-footer')) return;
+
+    var footer = document.createElement('div');
+    footer.className = 'doc-footer';
+    footer.innerHTML = '<span>Mokoko! Community Wiki &middot; made by the community</span>'
+      + '<span>Spotted a mistake? <a href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Tell us on Discord</a>.</span>';
+    pageMain.appendChild(footer);
+  }
+
+  function syncScrollableTables(){
+    var wraps = document.querySelectorAll('.table-wrap');
+    Array.prototype.forEach.call(wraps, function(wrap){
+      var scrollable = wrap.scrollWidth > wrap.clientWidth + 1;
+      if(scrollable && wrap.dataset.scrollable !== 'true'){
+        var heading = wrap.previousElementSibling;
+        while(heading && !/^H[1-6]$/.test(heading.tagName)) heading = heading.previousElementSibling;
+        var label = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : 'Table';
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', label + ' (scrollable)');
+        wrap.dataset.scrollable = 'true';
+      }else if(!scrollable && wrap.dataset.scrollable === 'true'){
+        wrap.removeAttribute('tabindex');
+        wrap.removeAttribute('role');
+        wrap.removeAttribute('aria-label');
+        delete wrap.dataset.scrollable;
+      }
+    });
+  }
+
+  buildOutline();
+  addDocFooter();
+  syncScrollableTables();
+
+  var tableSyncT;
+  window.addEventListener('resize', function(){
+    clearTimeout(tableSyncT);
+    tableSyncT = setTimeout(syncScrollableTables, 100);
+  });
+  window.addEventListener('load', syncScrollableTables);
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(syncScrollableTables);
+  }
 
   // ---- In-page search: filter/highlight this page's content only ------------
   var searchInput = document.getElementById('searchInput');
@@ -375,14 +511,21 @@ var FEATURES = {
   }
 
   var debounceT;
-  if(searchInput){
+  if(searchInput && !document.body.classList.contains('home')){
     searchInput.addEventListener('input', function(){
       clearTimeout(debounceT);
       var v = searchInput.value;
       debounceT = setTimeout(function(){ doSearch(v); }, 250);
     });
     document.addEventListener('keydown', function(e){
-      if(e.key === '/' && document.activeElement !== searchInput){
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+      if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+        return;
+      }
+      if(e.key === '/' && !typing){
         e.preventDefault();
         searchInput.focus();
       }

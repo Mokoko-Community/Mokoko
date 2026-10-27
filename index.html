@@ -3,57 +3,242 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t==='dark'||t==='light'||t==='halloween'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-<title>Welcome to Mokoko! Community · Mokoko! Community Wiki</title>
+<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t!=='dark'&&t!=='light'&&t!=='halloween'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<title>Welcome to Mokoko! Community &middot; Mokoko! Community Wiki</title>
+<meta name="description" content="Guides, rules and server information for Mokoko!, a warm old-school Minecraft community. Join at play.mokoko.org.">
 <link rel="canonical" href="https://heyojayy-mk.pages.dev/">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/icon-192.png">
 <link rel="manifest" href="assets/manifest.json">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mokoko!">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<meta name="theme-color" id="themeColorMeta" content="#171310">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="preload" href="assets/shell.js" as="script">
 <link rel="preload" href="assets/app.js" as="script">
-<link rel="preload" href="assets/logo.png" as="image">
+<link rel="preload" href="assets/icon-192.png" as="image">
 <script src="assets/shell.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
-<body>
+<body class="home">
 
 <div id="topbarSlot"></div>
 
 <div class="shell">
   <div id="sidebarSlot"></div>
 
-  <main id="mainContent">
-    <div class="eyebrow">Getting Started</div>
-    <h1>Welcome to <span class="brand-hl">Mokoko!</span> Community</h1>
-    <p class="lede">Founded 8/8/2026 &mdash; a sanctuary for anyone who misses the honest, old-school heart of Minecraft.</p>
+  <main id="mainContent" class="home-main">
+    <section class="hero">
+      <div class="home-inner hero-inner">
+        <div class="hero-copy">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
+            Mokoko! Community Wiki
+          </span>
+          <h1 class="hero-title">A quieter kind of <span class="grad">SMP</span></h1>
+          <p class="hero-tag">Founded 8/8/2026 &mdash; a sanctuary for anyone who misses the honest, old-school heart of Minecraft. Claim your own piece of land, trade fairly, and enjoy the quiet rhythm of fishing or mining.</p>
+          <div class="hero-actions">
+            <a class="btn btn-brand" href="/getting-started/joining.html">
+              Getting Started
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">
+              Join Discord
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Server at a glance">
+            <div class="hero-stat"><span class="stat-v">2026</span><span class="stat-l">Founded</span></div>
+            <div class="hero-stat"><span class="stat-v">26.2</span><span class="stat-l">Version</span></div>
+            <div class="hero-stat"><span class="stat-v">Java+</span><span class="stat-l">Bedrock</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-logo-frame">
+            <img src="assets/icon-512.png" alt="">
+          </div>
+          <span class="hero-chip"><span class="dot"></span> play.mokoko.org</span>
+        </div>
+      </div>
+    </section>
 
-<p><b>Mokoko</b> is a sanctuary for anyone who misses the honest, old-school heart of Minecraft. It's a world built on the idea that the real joy is in the journey itself, not in the hollow grind of automated farms or paying for shortcuts. It is a peaceful refuge where you can claim your own piece of land, trade fairly, and just enjoy the quiet rhythm of fishing or mining. More than anything, Mokoko is a warm, friendly space where you can unwind after a long day.</p>
-<p>The real beauty of the server isn't just in its builds, but in the people who share the fire. If you are looking to escape the noise and build something lasting with kind, like-minded players, you'll find a wonderful home here.</p>
-<div class="cards">
-  <div class="card"><h4>IP</h4><p><code class="inline">play.mokoko.org</code></p></div>
-  <div class="card"><h4>Version</h4><p>26.2</p></div>
-  <div class="card"><h4>Platform</h4><p>Java &amp; Bedrock</p></div>
-  <div class="card"><h4>Location</h4><p>Asia</p></div>
-</div>
-<div class="callout"><b>Bedrock users:</b> connect using port <code class="inline">19132</code>.</div>
-<h2>Vote for Mokoko</h2>
-<ul>
-  <li><a href="https://minecraft-mp.com/server/362210/vote/">minecraft-mp.com</a></li>
-  <li><a href="https://minecraftservers.org/vote/692405">minecraftservers.org</a></li>
-</ul>
+    <section class="home-section home-inner">
+      <div class="section-head">
+        <span class="kicker">Browse</span>
+        <h2>Explore the wiki</h2>
+        <p>Everything you need to settle in, find your next project and make the server feel like home.</p>
+      </div>
+      <div class="home-grid">
+        <a class="home-card" href="/getting-started/joining.html">
+          <span class="home-card-tag">Start</span>
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg></span>
+          <span class="home-card-title">Getting Started</span>
+          <span class="home-card-desc">Join the server, read the rules and take your first quiet steps.</span>
+          <span class="home-card-go">Start here <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="home-card" href="/gameplay/survival.html">
+          <span class="home-card-tag">Survival</span>
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span>
+          <span class="home-card-title">Survival Basics</span>
+          <span class="home-card-desc">Claims, economy, enchantments, limits and the commands you need.</span>
+          <span class="home-card-go">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="home-card" href="/fishing/index.html">
+          <span class="home-card-tag">Fishing</span>
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-3.5 7-5 11-5 3 0 5.5 2 7 5-1.5 3-4 5-7 5-4 0-8-1.5-11-5z"/><circle cx="8.5" cy="11" r=".6" fill="currentColor" stroke="none"/><path d="M21 12l2-3M21 12l2 3"/></svg></span>
+          <span class="home-card-title">Fishing</span>
+          <span class="home-card-desc">Sell your catch, collect augments and pick the right baits.</span>
+          <span class="home-card-go">Cast a line <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="home-card" href="/tycoon/restaurant-tycoon.html">
+          <span class="home-card-tag">Tycoon</span>
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v7M10 3v7M7 13v8"/><path d="M15 3v18M15 3c3 0 5 2 5 5s-2 5-5 5"/></svg></span>
+          <span class="home-card-title">Restaurant Tycoon</span>
+          <span class="home-card-desc">Run a caf&eacute;, sushi bar or fast-food spot with friends.</span>
+          <span class="home-card-go">Open shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="home-card" href="/community/ranks.html">
+          <span class="home-card-tag">Community</span>
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/></svg></span>
+          <span class="home-card-title">Ranks &amp; Perks</span>
+          <span class="home-card-desc">See what each rank unlocks and how staff spot helpful players.</span>
+          <span class="home-card-go">View ranks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="home-card" href="/getting-started/rules.html">
+          <span class="home-card-tag">Reference</span>
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></span>
+          <span class="home-card-title">Server Rules</span>
+          <span class="home-card-desc">The short version of how we keep Mokoko kind, fair and welcoming.</span>
+          <span class="home-card-go">Read the rules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
 
-    <div class="pagenav"><span></span><a class="pagenav-card next" href="/getting-started/joining.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Joining the Server</span></a></div>
+    <section class="home-section home-inner">
+      <div class="section-head">
+        <span class="kicker">Getting Started</span>
+        <h2>Welcome to Mokoko! Community</h2>
+      </div>
+      <div class="home-about">
+        <div class="prose">
+          <p><b>Mokoko</b> is a sanctuary for anyone who misses the honest, old-school heart of Minecraft. It's a world built on the idea that the real joy is in the journey itself, not in the hollow grind of automated farms or paying for shortcuts. It is a peaceful refuge where you can claim your own piece of land, trade fairly, and just enjoy the quiet rhythm of fishing or mining. More than anything, Mokoko is a warm, friendly space where you can unwind after a long day.</p>
+          <p>The real beauty of the server isn't just in its builds, but in the people who share the fire. If you are looking to escape the noise and build something lasting with kind, like-minded players, you'll find a wonderful home here.</p>
+          <div class="callout"><b>Bedrock users:</b> connect using port <code class="inline">19132</code>.</div>
+        </div>
+        <aside class="server-panel" aria-label="Server details">
+          <div class="server-panel-title">Server details</div>
+          <div class="server-row"><span>IP</span><span><code>play.mokoko.org</code></span></div>
+          <div class="server-row"><span>Version</span><span>26.2</span></div>
+          <div class="server-row"><span>Platform</span><span>Java &amp; Bedrock</span></div>
+          <div class="server-row"><span>Location</span><span>Asia</span></div>
+          <a class="btn btn-brand" href="/getting-started/joining.html">How to join</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="home-section home-inner">
+      <div class="section-head">
+        <span class="kicker">Popular</span>
+        <h2>Most-read pages</h2>
+      </div>
+      <div class="popular-grid">
+        <a class="home-pop" href="/getting-started/joining.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          <span>Joining the Server</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="home-pop" href="/getting-started/rules.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+          <span>Server Rules</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="home-pop" href="/gameplay/claims.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Land Claims</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="home-pop" href="/gameplay/enchantments.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 13l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
+          <span>Enchantments</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="home-pop" href="/community/ranks.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/></svg>
+          <span>Ranks &amp; Perks</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="home-pop" href="/community/faq.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg>
+          <span>FAQ</span>
+          <span class="soon-badge">Soon</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section home-inner">
+      <div class="discord-cta">
+        <div class="discord-cta-copy">
+          <span class="kicker">Community</span>
+          <h2>Join the <span class="grad">Discord</span></h2>
+          <p>Trade stories, ask for a hand, share your builds and hear about server updates. The fire is always warm.</p>
+          <a class="btn btn-brand" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.078-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.028C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.501-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>
+            Join the Discord
+          </a>
+          <span class="discord-meta"><span class="dot"></span> Community-run &middot; everyone welcome</span>
+        </div>
+        <div class="discord-features">
+          <div class="discord-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <b>Friendly community</b>
+            <span>Meet kind, like-minded players.</span>
+          </div>
+          <div class="discord-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/><path d="M8 9h8M8 13h5"/></svg>
+            <b>Help &amp; support</b>
+            <span>Stuck on a claim or a command? Ask away.</span>
+          </div>
+          <div class="discord-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <b>Server updates</b>
+            <span>Be first to hear what is changing.</span>
+          </div>
+          <div class="discord-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
+            <b>Events &amp; giveaways</b>
+            <span>Community nights are on the way.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-inner">
+      <div class="vote-strip">
+        <div>
+          <h2>Vote for Mokoko</h2>
+          <p>Help the server grow and keep the fire burning.</p>
+        </div>
+        <div class="vote-actions">
+          <a class="btn btn-ghost" href="https://minecraft-mp.com/server/362210/vote/" target="_blank" rel="noopener">minecraft-mp.com</a>
+          <a class="btn btn-ghost" href="https://minecraftservers.org/vote/692405" target="_blank" rel="noopener">minecraftservers.org</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-inner home-pagenav">
+      <div class="pagenav"><span></span><a class="pagenav-card next" href="/getting-started/joining.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Joining the Server</span></a></div>
+      <div class="doc-footer">
+        <span>Mokoko! Community Wiki &middot; made by the community</span>
+        <span>Questions? <a href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Find us on Discord</a>.</span>
+      </div>
+    </div>
   </main>
 </div>
 <div id="backdropSlot"></div>

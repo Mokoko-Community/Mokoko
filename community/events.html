@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t==='dark'||t==='light'||t==='halloween'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-<title>Events · Mokoko! Community Wiki</title>
-<link rel="icon" href="../assets/logo.png">
+<script>(function(){try{var t=localStorage.getItem('mokoko-theme');if(t!=='dark'&&t!=='light'&&t!=='halloween'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<title>Events (Coming Soon) · Mokoko! Community Wiki</title>
+<meta name="description" content="Mokoko! community events are coming soon. Watch Discord for contests, tournaments and seasonal nights.">
+<link rel="icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../assets/manifest.json">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mokoko!">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<meta name="theme-color" id="themeColorMeta" content="#171310">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="preload" href="../assets/shell.js" as="script">
 <link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/logo.png" as="image">
+<link rel="preload" href="../assets/icon-192.png" as="image">
 <script src="../assets/shell.js" defer></script>
 <script src="../assets/app.js" defer></script>
 </head>
@@ -35,14 +36,20 @@
   <main id="mainContent">
     <div class="eyebrow">Community</div>
     <h1>Events</h1>
-    <p class="lede">Regular community events keep things lively outside of day-to-day survival.</p>
+    <p class="lede">Community nights, contests and seasonal surprises are being prepared.</p>
 
-<ul>
-  <li><b>Build contests</b> &mdash; monthly, themed, voted on by the community.</li>
-  <li><b>PvP tournaments</b> &mdash; bracket-style, announced on Discord a week ahead.</li>
-  <li><b>Seasonal events</b> &mdash; Halloween and Christmas maps with limited-time rewards.</li>
-</ul>
-<div class="callout">Event announcements and sign-ups happen in the <b>#events</b> channel on Discord.</div>
+    <section class="coming-soon">
+      <div class="coming-soon-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
+      </div>
+      <div class="kicker">Warming up the campfire</div>
+      <h2>Coming Soon</h2>
+      <p>We are putting together build contests, tournaments, seasonal maps and more. The first announcement will land in <b>#events</b> on Discord.</p>
+      <div class="coming-soon-actions">
+        <a class="btn btn-brand" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Join the Discord</a>
+        <a class="btn btn-ghost" href="../community/ranks.html">Browse ranks</a>
+      </div>
+    </section>
 
     <div class="pagenav"><a class="pagenav-card prev" href="../community/ranks.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Ranks &amp; Perks</span></a><a class="pagenav-card next" href="../community/faq.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">FAQ</span></a></div>
   </main>

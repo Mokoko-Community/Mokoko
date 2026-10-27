@@ -23,10 +23,14 @@ stays `https://heyojayy-mk.pages.dev/`.
 Every content page loads `assets/style.css`, the shared topbar/sidebar from
 `assets/shell.js`, and the shared behaviour from `assets/app.js`.
 
-## Custom themes
+## Design and themes
 
-Light and dark are built in. A **Halloween** theme is included as an optional
-custom feature and can be turned on or off entirely in code.
+The site uses a warm, dark, guide-first design inspired by the DaisyDreams wiki:
+Bebas Neue headings, Barlow body text, a fixed topbar, a sticky sidebar, a
+right-hand page outline and ember-orange accents. Dark is the default theme.
+
+Light and Halloween are still available. Halloween is an optional custom feature
+and can be turned on or off entirely in code.
 
 Open `assets/app.js` and look at the `FEATURES` block near the top:
 
@@ -41,7 +45,7 @@ var FEATURES = {
 - Set `halloweenTheme: false` to remove Halloween from the theme cycle.
 - Set `spookyDecorations: false` to keep the Halloween palette but hide the
   cobwebs and bats.
-- The topbar theme button now cycles **Light → Dark → Halloween**. The choice is
+- The topbar theme button cycles **Dark → Light → Halloween**. The choice is
   saved in `localStorage` under `mokoko-theme`.
 
 You can also preview themes from the browser console:
@@ -50,3 +54,7 @@ You can also preview themes from the browser console:
 MOKOKO_WIKI.applyTheme('halloween');
 MOKOKO_WIKI.applyTheme('light');
 ```
+
+The topbar and sidebar labels live in `assets/shell.js`. Events and FAQ are
+currently marked **Soon** in the sidebar and link to dedicated coming-soon
+pages.
