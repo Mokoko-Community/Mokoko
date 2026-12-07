@@ -7,11 +7,15 @@
    Flip these switches to turn optional features on or off. Everything is
    handled here, so no other files need to change.
 
-     halloweenTheme    – adds "halloween" as a third theme + theme-button cycle
+     holidayTheme      – adds "holiday" as the seasonal house theme (default)
+     holidayDecorations – gentle snowfall while the Holiday theme is active
+     halloweenTheme    – adds "halloween" as a fourth theme + theme-button cycle
      spookyDecorations – cobwebs and bats while the Halloween theme is active
      themeToast        – little confirmation toast when switching themes
    ========================================================================== */
 var FEATURES = {
+  holidayTheme: true,
+  holidayDecorations: true,
   halloweenTheme: true,
   spookyDecorations: true,
   themeToast: true
@@ -30,6 +34,7 @@ var FEATURES = {
   }
 
   var THEMES = {
+    holiday:   { name: "Holiday",   meta: "#0F1A14" },
     dark:      { name: "Dark",      meta: "#171310" },
     light:     { name: "Light",     meta: "#F7F2E9" },
     halloween: { name: "Halloween", meta: "#0D0814" }
@@ -38,6 +43,7 @@ var FEATURES = {
   var ICONS = {
     light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    holiday: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/><path d="M12 6 9.5 3.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5M6 12 3.5 9.5M6 12l-2.5 2.5M18 12l2.5-2.5M18 12l2.5 2.5"/></svg>',
     halloween: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.3C8 6.3 4.8 8.5 4.8 11.4s3.2 5.1 7.2 5.1 7.2-2.2 7.2-5.1S16 6.3 12 6.3Z"/><path d="M12 6.3V3.8"/><path d="M10.4 3.8c.9.2 1.5.7 1.8 1.4"/><path d="M8.8 10.8h.01M15.2 10.8h.01"/><path d="M9.2 13.8c.8.7 1.7 1 2.8 1s2-.3 2.8-1"/><path d="M8 7.1c-1.2.9-1.9 2.2-1.9 3.8s.7 2.9 1.9 3.8M16 7.1c1.2.9 1.9 2.2 1.9 3.8s-.7 2.9-1.9 3.8"/></svg>'
   };
 
@@ -62,7 +68,7 @@ var FEATURES = {
   function readStoredTheme(){
     try{
       var t = localStorage.getItem('mokoko-theme');
-      return (t === 'dark' || t === 'light' || t === 'halloween') ? t : null;
+      return (t === 'holiday' || t === 'dark' || t === 'light' || t === 'halloween') ? t : null;
     }catch(e){ return null; }
   }
 
@@ -71,11 +77,17 @@ var FEATURES = {
   }
 
   function themeOrder(){
-    return FEATURES.halloweenTheme ? ['dark', 'light', 'halloween'] : ['dark', 'light'];
+    var order = ['dark', 'light'];
+    if(FEATURES.halloweenTheme) order.push('halloween');
+    if(FEATURES.holidayTheme) order.unshift('holiday');
+    return order;
   }
 
   function isThemeAvailable(theme){
-    return !!THEMES[theme] && (theme !== 'halloween' || FEATURES.halloweenTheme);
+    if(!THEMES[theme]) return false;
+    if(theme === 'halloween') return FEATURES.halloweenTheme;
+    if(theme === 'holiday') return FEATURES.holidayTheme;
+    return true;
   }
 
   function currentTheme(){
@@ -83,7 +95,7 @@ var FEATURES = {
     if(isThemeAvailable(attr)) return attr;
     var stored = readStoredTheme();
     if(isThemeAvailable(stored)) return stored;
-    return 'dark';
+    return FEATURES.holidayTheme ? 'holiday' : 'dark';
   }
 
   function syncThemeColor(theme){
@@ -99,6 +111,7 @@ var FEATURES = {
     var next = order[(idx + 1) % order.length];
     btn.innerHTML = ICONS[theme] || ICONS.light;
     btn.classList.toggle('theme-halloween', theme === 'halloween');
+    btn.classList.toggle('theme-holiday', theme === 'holiday');
     btn.setAttribute('aria-label', 'Theme: ' + THEMES[theme].name + '. Click for ' + THEMES[next].name + '.');
     btn.title = 'Theme: ' + THEMES[theme].name + ' — click for ' + THEMES[next].name;
   }
@@ -121,6 +134,39 @@ var FEATURES = {
     document.body.appendChild(decor);
   }
 
+  function syncHolidayDecor(theme){
+    var decor = document.getElementById('holidayDecor');
+    var show = FEATURES.holidayTheme && FEATURES.holidayDecorations
+      && theme === 'holiday' && !prefersReducedMotion();
+
+    if(!show){
+      if(decor) decor.remove();
+      return;
+    }
+    if(decor) return;
+
+    decor = document.createElement('div');
+    decor.id = 'holidayDecor';
+    decor.className = 'holiday-decor';
+    decor.setAttribute('aria-hidden', 'true');
+
+    var flakes = '';
+    for(var i = 0; i < 26; i++){
+      var left = Math.round(Math.random() * 100);
+      var size = (Math.random() * 4 + 3).toFixed(1);
+      var duration = (Math.random() * 12 + 14).toFixed(1);
+      var delay = (-Math.random() * duration).toFixed(1);
+      var drift = Math.round(Math.random() * 120 - 60);
+      var opacity = (Math.random() * 0.45 + 0.35).toFixed(2);
+      flakes += '<span class="flake" style="left:' + left
+        + '%;width:' + size + 'px;height:' + size + 'px;--fall-dur:' + duration
+        + 's;--fall-delay:' + delay + 's;--fall-drift:' + drift
+        + 'px;opacity:' + opacity + '"></span>';
+    }
+    decor.innerHTML = flakes;
+    document.body.appendChild(decor);
+  }
+
   function showThemeToast(theme){
     if(!FEATURES.themeToast) return;
 
@@ -136,7 +182,9 @@ var FEATURES = {
 
     el.textContent = theme === 'halloween'
       ? 'Happy Halloween! 🎃'
-      : THEMES[theme].name + ' mode';
+      : theme === 'holiday'
+        ? 'Happy Holidays! ❄️'
+        : THEMES[theme].name + ' mode';
 
     el.classList.add('show');
     clearTimeout(el._hideTimer);
@@ -145,7 +193,7 @@ var FEATURES = {
 
   function applyTheme(theme, opts){
     opts = opts || {};
-    if(!THEMES[theme]) theme = 'dark';
+    if(!isThemeAvailable(theme)) theme = FEATURES.holidayTheme ? 'holiday' : 'dark';
 
     root.setAttribute('data-theme', theme);
     if(opts.persist !== false) storeTheme(theme);
@@ -153,6 +201,7 @@ var FEATURES = {
     syncThemeColor(theme);
     updateThemeButton(theme);
     syncSpookyDecor(theme);
+    syncHolidayDecor(theme);
   }
 
   function prefersReducedMotion(){
@@ -300,15 +349,17 @@ var FEATURES = {
   }
 
   // ---- Theme bootstrap ------------------------------------------------------
-  // If someone turns the Halloween feature off in code, don't leave a stale
-  // Halloween preference behind in their browser.
+  // If a seasonal theme is turned off in code, don't leave a stale preference
+  // behind in the visitor's browser.
   var stored = readStoredTheme();
-  if(stored === 'halloween' && !FEATURES.halloweenTheme){
+  if((stored === 'halloween' && !FEATURES.halloweenTheme)
+    || (stored === 'holiday' && !FEATURES.holidayTheme)){
     try{ localStorage.removeItem('mokoko-theme'); }catch(e){}
     stored = null;
   }
-  // Dark is the house style. Visitors can still cycle to Light or Halloween.
-  applyTheme(stored || 'dark', { persist: false });
+  // Holiday is the seasonal house style. Visitors can still cycle to Dark,
+  // Light or Halloween; an explicit choice is remembered in localStorage.
+  applyTheme(stored || (FEATURES.holidayTheme ? 'holiday' : 'dark'), { persist: false });
 
   var themeBtn = document.getElementById('themeBtn');
   if(themeBtn) themeBtn.addEventListener('click', cycleTheme);

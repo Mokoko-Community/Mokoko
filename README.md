@@ -25,32 +25,38 @@ Every content page loads `assets/style.css`, the shared topbar/sidebar from
 
 ## Design and themes
 
-The site uses a warm, dark, guide-first design inspired by the DaisyDreams wiki:
+The site uses a warm, guide-first design inspired by the DaisyDreams wiki:
 Bebas Neue headings, Barlow body text, a fixed topbar, a sticky sidebar, a
-right-hand page outline and ember-orange accents. Dark is the default theme.
+right-hand page outline and festive accents. **Holiday is the default theme**
+(pine, gold, crimson and ice), with gentle snowfall while it is active.
 
-Light and Halloween are still available. Halloween is an optional custom feature
-and can be turned on or off entirely in code.
+Dark, Light and Halloween are still available. Holiday and Halloween are
+optional custom features and can be turned on or off entirely in code.
 
 Open `assets/app.js` and look at the `FEATURES` block near the top:
 
 ```js
 var FEATURES = {
+  holidayTheme: true,       // Holiday theme + snowfall (default)
+  holidayDecorations: true, // Gentle snowfall while Holiday is active
   halloweenTheme: true,     // Halloween theme + theme-button cycle
   spookyDecorations: true,  // Cobwebs and bats while Halloween is active
   themeToast: true          // Small confirmation toast on theme change
 };
 ```
 
+- Set `holidayTheme: false` to remove Holiday and fall back to Dark.
+- Set `holidayDecorations: false` to keep the Holiday palette but hide snow.
 - Set `halloweenTheme: false` to remove Halloween from the theme cycle.
 - Set `spookyDecorations: false` to keep the Halloween palette but hide the
   cobwebs and bats.
-- The topbar theme button cycles **Dark → Light → Halloween**. The choice is
-  saved in `localStorage` under `mokoko-theme`.
+- The topbar theme button cycles **Holiday → Dark → Light → Halloween**. The
+  choice is saved in `localStorage` under `mokoko-theme`.
 
 You can also preview themes from the browser console:
 
 ```js
+MOKOKO_WIKI.applyTheme('holiday');
 MOKOKO_WIKI.applyTheme('halloween');
 MOKOKO_WIKI.applyTheme('light');
 ```

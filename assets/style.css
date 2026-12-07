@@ -76,6 +76,38 @@
   --topbar-bg: rgba(247,242,233,.86);
 }
 
+:root[data-theme="holiday"]{
+  color-scheme: dark;
+
+  --bg: #0f1a14;
+  --bg-alt: #0a120e;
+  --surface: #16241c;
+  --surface-2: #1c2e23;
+  --surface-3: #24392c;
+
+  --border: rgba(255,242,214,.11);
+  --border-strong: rgba(255,242,214,.21);
+
+  --text: #fbf3e4;
+  --muted: #b6c6b6;
+  --muted-2: #90a592;
+
+  --accent: #f2b857;
+  --accent-2: #ffd98a;
+  --accent-soft: rgba(242,184,87,.13);
+  --accent-soft-2: rgba(242,184,87,.24);
+  --accent-contrast: #1b1208;
+
+  --code-bg: #1c2e23;
+  --shadow: rgba(0,0,0,.38);
+  --shadow-lg: rgba(0,0,0,.58);
+  --glow-1: rgba(242,184,87,.14);
+  --glow-2: rgba(125,191,138,.11);
+  --glow-3: rgba(224,99,107,.07);
+  --ring: rgba(242,184,87,.38);
+  --topbar-bg: rgba(10,18,14,.80);
+}
+
 :root[data-theme="halloween"]{
   color-scheme: dark;
 
@@ -502,6 +534,14 @@ body.home .searchwrap{ display: none; }
 }
 
 .icon-btn.theme-halloween:hover svg{ transform: rotate(-8deg) scale(1.08); }
+
+.icon-btn.theme-holiday{
+  color: var(--accent-2);
+  border-color: var(--accent-soft-2);
+  background: var(--accent-soft);
+}
+
+.icon-btn.theme-holiday:hover svg{ transform: rotate(18deg) scale(1.06); }
 
 .menu-btn{ display: none; }
 
@@ -2292,6 +2332,186 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
   100%{ transform: translate3d(112vw, 18vh, 0) scaleX(1) rotate(-5deg); }
 }
 
+/* ------------------------------------------------------- Holiday decor */
+.holiday-decor{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-decor .flake{
+  position: absolute;
+  top: -8vh;
+  border-radius: 50%;
+  background: #fff9e8;
+  box-shadow: 0 0 6px rgba(255,249,232,.65);
+  animation: holidayFall var(--fall-dur, 20s) linear var(--fall-delay, 0s) infinite;
+}
+
+@keyframes holidayFall{
+  0%{ transform: translate3d(0, -10vh, 0); }
+  100%{ transform: translate3d(var(--fall-drift, 0px), 115vh, 0); }
+}
+
+/* ---------------------------------------------------- Holiday content */
+.festive-banner{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--accent-soft-2);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, var(--accent-soft), transparent 66%),
+    linear-gradient(155deg, var(--surface), var(--surface-2));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.festive-banner-icon{
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--accent-soft-2);
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  font-size: 1.3rem;
+}
+
+.festive-banner strong{ display: block; color: var(--text); }
+.festive-banner span{ display: block; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+
+.rank-ladder{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.rank-step{
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, var(--surface), var(--surface-2));
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.rank-step:hover{ border-color: var(--accent-soft-2); transform: translateY(-1px); }
+.rank-step .rank-tier{ display: block; font-size: .6rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.rank-step .rank-name{ display: block; font-family: "Bebas Neue", "Barlow Condensed", Impact, sans-serif; font-size: 1.75rem; line-height: 1.05; letter-spacing: .03em; color: var(--text); }
+.rank-step .rank-note{ display: block; color: var(--muted); font-size: .72rem; line-height: 1.35; }
+
+.rank-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.rank-card{ position: relative; overflow: hidden; }
+.rank-card::before{
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), #7dbf8a);
+}
+.rank-card h3{ font-size: .8rem; letter-spacing: .16em; }
+.rank-card .rank-tag{ display: inline-block; margin-bottom: 8px; color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+.perk-list{ display: grid; gap: 5px; margin: 10px 0 0; padding: 0; list-style: none; }
+.perk-list li{ position: relative; margin: 0; padding-left: 16px; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+.perk-list li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.faq-list{ display: grid; gap: 8px; margin: 18px 0; }
+.faq-item{ padding: 0 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.faq-item summary{
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker{ display: none; }
+.faq-item summary::after{ content: "+"; color: var(--accent); font-size: 1.1rem; line-height: 1; }
+.faq-item[open] summary::after{ content: "–"; }
+.faq-item p{ margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+
+.stats-strip{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.stats-strip .stat{
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, var(--surface), var(--surface-2));
+}
+
+.stat-v{
+  display: block;
+  color: var(--accent-2);
+  font-family: "Bebas Neue", "Barlow Condensed", Impact, sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: .03em;
+}
+
+.stat-l{ display: block; margin-top: 4px; color: var(--muted); font-size: .6rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+
+.limit-tools{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0 12px; }
+
+.limit-search{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  max-width: 360px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.limit-search:focus-within{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+.limit-search svg{ width: 16px; height: 16px; flex: none; color: var(--muted); }
+.limit-search input{ flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: .86rem; }
+.limit-search input::placeholder{ color: var(--muted-2); }
+.limit-count{ color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+
+.limit-empty td{ padding: 22px 16px; color: var(--muted); text-align: center; }
+
+.chip-cloud{ display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.chip{
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.4;
+}
+.chip:hover{ border-color: var(--accent-soft-2); color: var(--text); }
+
 /* ------------------------------------------------------- Responsive */
 @media (max-width: 1180px){
   .shell{
@@ -2586,6 +2806,9 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
 
   .cards{ grid-template-columns: 1fr; }
 
+  .rank-ladder{ grid-template-columns: 1fr 1fr; }
+  .stats-strip{ grid-template-columns: 1fr 1fr; }
+  .festive-banner{ align-items: flex-start; }
 
   .spooky-decor .web{ width: 110px; height: 110px; opacity: .13; }
   .spooky-decor .bat-3{ display: none; }
@@ -2639,6 +2862,7 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
   ::view-transition-new(root){ animation: none; }
 
   .spooky-decor .bat{ display: none; }
+  .holiday-decor{ display: none; }
 
   .card,
   .home-card,

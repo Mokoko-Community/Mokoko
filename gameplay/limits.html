@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#171310}html[data-theme="light"]{background:#f7f2e9}html[data-theme="halloween"]{background:#0d0814}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}try{var t=localStorage.getItem('mokoko-theme');if(t!=='dark'&&t!=='light'&&t!=='halloween'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<style>html{background:#0f1a14}html[data-theme="dark"]{background:#171310}html[data-theme="light"]{background:#f7f2e9}html[data-theme="halloween"]{background:#0d0814}html[data-theme="holiday"]{background:#0f1a14}</style>
+<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}try{var t=localStorage.getItem('mokoko-theme');if(t!=='dark'&&t!=='light'&&t!=='halloween'&&t!=='holiday'){t='holiday';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','holiday');}})();</script>
 <title>Server Limits · Mokoko! Community Wiki</title>
+<meta name="description" content="Block placement, entity group and individual spawn limits for the Mokoko Minecraft server, with a live entity search.">
 <link rel="icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../assets/manifest.json">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -13,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mokoko!">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#171310">
+<meta name="theme-color" id="themeColorMeta" content="#0F1A14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -34,150 +35,256 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Gameplay</div>
+    <div class="eyebrow">Gameplay · Holiday Edition</div>
     <h1>Server Limits</h1>
     <p class="lede">Block placement and mob/entity spawn limits currently enforced on the server.</p>
 
-<div class="callout"><b>How limits work:</b> entity limits below are grouped &mdash; with GroupChunksRadius = 2, a 3&times;3 area of chunks shares one combined limit (not per single chunk). Block limits apply per single chunk (not grouped).</div>
-<h2>Block Placement Limits <span class="mono">(per chunk)</span></h2>
-<div class="table-wrap">
-<table>
-  <tr><th>Block</th><th>Max per Chunk</th></tr>
-  <tr><td>Hopper</td><td>12</td></tr>
-<tr><td>Observer</td><td>12</td></tr>
-<tr><td>Piston</td><td>12</td></tr>
-<tr><td>Sticky Piston</td><td>12</td></tr>
-</table>
-</div>
-<h2>Entity Group Limits</h2>
-<p>These apply on top of the individual entity limits below &mdash; a combined cap across all listed mob types.</p>
-<div class="table-wrap">
-<table>
-  <tr><th>Group</th><th>Combined Limit</th></tr>
-  <tr><td>Animals</td><td>25</td></tr>
-<tr><td>Monsters</td><td>15</td></tr>
-</table>
-</div>
-<div class="cards">
-  <div class="card"><h3>Animals</h3><p>Pig, Cow, Horse, Sheep, Chicken, Wolf, Rabbit</p></div>
-  <div class="card"><h3>Monsters</h3><p>Zombie, Skeleton, Slime, Creeper, Enderman</p></div>
-</div>
-<h2>Individual Entity Spawn Limits <span class="mono">(grouped area)</span></h2>
-<div class="table-wrap">
-<table>
-  <tr><th>Entity</th><th>Max</th></tr>
-  <tr><td>Bat</td><td>0</td></tr>
-<tr><td>Giant</td><td>1</td></tr>
-<tr><td>Fox</td><td>2</td></tr>
-<tr><td>Frog</td><td>2</td></tr>
-<tr><td>Ghast</td><td>2</td></tr>
-<tr><td>Glow Squid</td><td>2</td></tr>
-<tr><td>Nautilus</td><td>2</td></tr>
-<tr><td>Polar Bear</td><td>2</td></tr>
-<tr><td>Ravager</td><td>2</td></tr>
-<tr><td>Squid</td><td>2</td></tr>
-<tr><td>Zombie Horse</td><td>2</td></tr>
-<tr><td>Copper Golem</td><td>3</td></tr>
-<tr><td>Creaking</td><td>3</td></tr>
-<tr><td>Happy Ghast</td><td>3</td></tr>
-<tr><td>Iron Golem</td><td>3</td></tr>
-<tr><td>Llama</td><td>3</td></tr>
-<tr><td>Warden</td><td>3</td></tr>
-<tr><td>Wither</td><td>3</td></tr>
-<tr><td>Elder Guardian</td><td>4</td></tr>
-<tr><td>Goat</td><td>4</td></tr>
-<tr><td>Armor Stand</td><td>5</td></tr>
-<tr><td>Camel</td><td>5</td></tr>
-<tr><td>Cherry Boat</td><td>5</td></tr>
-<tr><td>Dark Oak Boat</td><td>5</td></tr>
-<tr><td>Dolphin</td><td>5</td></tr>
-<tr><td>Donkey</td><td>5</td></tr>
-<tr><td>Ender Dragon</td><td>5</td></tr>
-<tr><td>Endermite</td><td>5</td></tr>
-<tr><td>Jungle Boat</td><td>5</td></tr>
-<tr><td>Panda</td><td>5</td></tr>
-<tr><td>Parched</td><td>5</td></tr>
-<tr><td>Pufferfish</td><td>5</td></tr>
-<tr><td>Tropical Fish</td><td>5</td></tr>
-<tr><td>Zombie Nautilus</td><td>5</td></tr>
-<tr><td>Drowned</td><td>7</td></tr>
-<tr><td>Hoglin</td><td>7</td></tr>
-<tr><td>Husk</td><td>7</td></tr>
-<tr><td>Illusioner</td><td>7</td></tr>
-<tr><td>Wither Skeleton</td><td>7</td></tr>
-<tr><td>Birch Boat</td><td>8</td></tr>
-<tr><td>Evoker</td><td>8</td></tr>
-<tr><td>Guardian</td><td>8</td></tr>
-<tr><td>Mangrove Boat</td><td>8</td></tr>
-<tr><td>Oak Boat</td><td>8</td></tr>
-<tr><td>Pale Oak Boat</td><td>8</td></tr>
-<tr><td>Spruce Boat</td><td>8</td></tr>
-<tr><td>Vindicator</td><td>8</td></tr>
-<tr><td>Armadillo</td><td>10</td></tr>
-<tr><td>Arrow</td><td>10</td></tr>
-<tr><td>Axolotl</td><td>10</td></tr>
-<tr><td>Ender Pearl</td><td>10</td></tr>
-<tr><td>Fireball</td><td>10</td></tr>
-<tr><td>Parrot</td><td>10</td></tr>
-<tr><td>Rabbit</td><td>10</td></tr>
-<tr><td>Silverfish</td><td>10</td></tr>
-<tr><td>Skeleton Horse</td><td>10</td></tr>
-<tr><td>Allay</td><td>12</td></tr>
-<tr><td>Bee</td><td>12</td></tr>
-<tr><td>Blaze</td><td>12</td></tr>
-<tr><td>Bogged</td><td>12</td></tr>
-<tr><td>Camel Husk</td><td>12</td></tr>
-<tr><td>Cave Spider</td><td>12</td></tr>
-<tr><td>Chest Minecart</td><td>12</td></tr>
-<tr><td>Glow Item Frame</td><td>12</td></tr>
-<tr><td>Horse</td><td>12</td></tr>
-<tr><td>Magma Cube</td><td>12</td></tr>
-<tr><td>Mooshroom</td><td>12</td></tr>
-<tr><td>Ocelot</td><td>12</td></tr>
-<tr><td>Phantom</td><td>12</td></tr>
-<tr><td>Piglin</td><td>12</td></tr>
-<tr><td>Piglin Brute</td><td>12</td></tr>
-<tr><td>Pillager</td><td>12</td></tr>
-<tr><td>Salmon</td><td>12</td></tr>
-<tr><td>Shulker</td><td>12</td></tr>
-<tr><td>Skeleton</td><td>12</td></tr>
-<tr><td>Slime</td><td>12</td></tr>
-<tr><td>Sniffer</td><td>12</td></tr>
-<tr><td>Spider</td><td>12</td></tr>
-<tr><td>Stray</td><td>12</td></tr>
-<tr><td>Strider</td><td>12</td></tr>
-<tr><td>Sulfur Cube</td><td>12</td></tr>
-<tr><td>Tadpole</td><td>12</td></tr>
-<tr><td>Turtle</td><td>12</td></tr>
-<tr><td>Vex</td><td>12</td></tr>
-<tr><td>Villager</td><td>12</td></tr>
-<tr><td>Witch</td><td>12</td></tr>
-<tr><td>Zoglin</td><td>12</td></tr>
-<tr><td>Zombie Villager</td><td>12</td></tr>
-<tr><td>Zombie</td><td>14</td></tr>
-<tr><td>Chicken</td><td>15</td></tr>
-<tr><td>Cod</td><td>15</td></tr>
-<tr><td>Cow</td><td>15</td></tr>
-<tr><td>Creeper</td><td>15</td></tr>
-<tr><td>Enderman</td><td>15</td></tr>
-<tr><td>Mule</td><td>15</td></tr>
-<tr><td>Wolf</td><td>15</td></tr>
-<tr><td>Zombified Piglin</td><td>15</td></tr>
-<tr><td>Hopper Minecart</td><td>16</td></tr>
-<tr><td>Pig</td><td>17</td></tr>
-<tr><td>Sheep</td><td>17</td></tr>
-<tr><td>Snow Golem</td><td>18</td></tr>
-<tr><td>Item Frame</td><td>20</td></tr>
-<tr><td>Mannequin</td><td>30</td></tr>
-</table>
-</div>
-<h3>Unlimited entities</h3>
-<p>Acacia Boat, Acacia Chest Boat, Bamboo Chest Raft, Bamboo Raft, Birch Chest Boat, Breeze, Breeze Wind Charge, Cat, Cherry Chest Boat, Command Block Minecart, Dark Oak Chest Boat, Dragon Fireball, Egg, End Crystal, Experience Bottle, Experience Orb, Eye Of Ender, Falling Block, Firework Rocket, Fishing Bobber, Furnace Minecart, Item, Jungle Chest Boat, Lightning Bolt, Lingering Potion, Mangrove Chest Boat, Marker, Minecart, Oak Chest Boat, Ominous Item Spawner, Painting, Pale Oak Chest Boat, Player, Shulker Bullet, Small Fireball, Snowball, Spawner Minecart, Spectral Arrow, Splash Potion, Spruce Chest Boat, Tnt, Tnt Minecart, Trader Llama, Trident, Wandering Trader, Wind Charge, Wither Skull</p>
+    <div class="festive-banner">
+      <div class="festive-banner-icon" aria-hidden="true">❄</div>
+      <div>
+        <strong>Keep the winter world tidy</strong>
+        <span>These caps protect chunk performance and keep mob farms friendly for everyone on the server.</span>
+      </div>
+    </div>
 
-    <div class="pagenav"><a class="pagenav-card prev" href="../gameplay/enchantments.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Enchantments</span></a><a class="pagenav-card next" href="../gameplay/tv.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Time & Weather Voting</span></a></div>
+    <div class="callout"><b>How limits work:</b> entity limits below are grouped &mdash; with GroupChunksRadius = 2, a 3&times;3 area of chunks shares one combined limit (not per single chunk). Block limits apply per single chunk (not grouped).</div>
+
+    <div class="stats-strip">
+      <div class="stat"><span class="stat-v">4</span><span class="stat-l">Block rules</span></div>
+      <div class="stat"><span class="stat-v">2</span><span class="stat-l">Entity groups</span></div>
+      <div class="stat"><span class="stat-v">103</span><span class="stat-l">Entity caps</span></div>
+      <div class="stat"><span class="stat-v">47</span><span class="stat-l">Unlimited types</span></div>
+    </div>
+
+    <h2><span>Block Placement Limits <span class="mono">(per chunk)</span></span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Block</th><th>Max per Chunk</th></tr></thead>
+        <tbody>
+      <tr><td>Hopper</td><td class="num">12</td></tr>
+      <tr><td>Observer</td><td class="num">12</td></tr>
+      <tr><td>Piston</td><td class="num">12</td></tr>
+      <tr><td>Sticky Piston</td><td class="num">12</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Entity Group Limits</h2>
+    <p>These apply on top of the individual entity limits below &mdash; a combined cap across all listed mob types.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Combined Limit</th></tr></thead>
+        <tbody>
+      <tr><td>Animals</td><td class="num">25</td></tr>
+      <tr><td>Monsters</td><td class="num">15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Animals</h3><p>Pig, Cow, Horse, Sheep, Chicken, Wolf, Rabbit</p></div>
+      <div class="card"><h3>Monsters</h3><p>Zombie, Skeleton, Slime, Creeper, Enderman</p></div>
+    </div>
+
+    <h2><span>Individual Entity Spawn Limits <span class="mono">(grouped area)</span></span></h2>
+    <div class="limit-tools">
+      <label class="limit-search" for="limitSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="limitSearch" type="search" placeholder="Find a mob or entity…" autocomplete="off">
+      </label>
+      <span class="limit-count" id="limitCount">103 entities</span>
+    </div>
+    <div class="table-wrap">
+      <table id="limitTable">
+        <thead><tr><th>Entity</th><th>Max</th></tr></thead>
+        <tbody>
+      <tr><td>Bat</td><td class="num">0</td></tr>
+      <tr><td>Giant</td><td class="num">1</td></tr>
+      <tr><td>Fox</td><td class="num">2</td></tr>
+      <tr><td>Frog</td><td class="num">2</td></tr>
+      <tr><td>Ghast</td><td class="num">2</td></tr>
+      <tr><td>Glow Squid</td><td class="num">2</td></tr>
+      <tr><td>Nautilus</td><td class="num">2</td></tr>
+      <tr><td>Polar Bear</td><td class="num">2</td></tr>
+      <tr><td>Ravager</td><td class="num">2</td></tr>
+      <tr><td>Squid</td><td class="num">2</td></tr>
+      <tr><td>Zombie Horse</td><td class="num">2</td></tr>
+      <tr><td>Copper Golem</td><td class="num">3</td></tr>
+      <tr><td>Creaking</td><td class="num">3</td></tr>
+      <tr><td>Happy Ghast</td><td class="num">3</td></tr>
+      <tr><td>Iron Golem</td><td class="num">3</td></tr>
+      <tr><td>Llama</td><td class="num">3</td></tr>
+      <tr><td>Warden</td><td class="num">3</td></tr>
+      <tr><td>Wither</td><td class="num">3</td></tr>
+      <tr><td>Elder Guardian</td><td class="num">4</td></tr>
+      <tr><td>Goat</td><td class="num">4</td></tr>
+      <tr><td>Armor Stand</td><td class="num">5</td></tr>
+      <tr><td>Camel</td><td class="num">5</td></tr>
+      <tr><td>Cherry Boat</td><td class="num">5</td></tr>
+      <tr><td>Dark Oak Boat</td><td class="num">5</td></tr>
+      <tr><td>Dolphin</td><td class="num">5</td></tr>
+      <tr><td>Donkey</td><td class="num">5</td></tr>
+      <tr><td>Ender Dragon</td><td class="num">5</td></tr>
+      <tr><td>Endermite</td><td class="num">5</td></tr>
+      <tr><td>Jungle Boat</td><td class="num">5</td></tr>
+      <tr><td>Panda</td><td class="num">5</td></tr>
+      <tr><td>Parched</td><td class="num">5</td></tr>
+      <tr><td>Pufferfish</td><td class="num">5</td></tr>
+      <tr><td>Tropical Fish</td><td class="num">5</td></tr>
+      <tr><td>Zombie Nautilus</td><td class="num">5</td></tr>
+      <tr><td>Drowned</td><td class="num">7</td></tr>
+      <tr><td>Hoglin</td><td class="num">7</td></tr>
+      <tr><td>Husk</td><td class="num">7</td></tr>
+      <tr><td>Illusioner</td><td class="num">7</td></tr>
+      <tr><td>Wither Skeleton</td><td class="num">7</td></tr>
+      <tr><td>Birch Boat</td><td class="num">8</td></tr>
+      <tr><td>Evoker</td><td class="num">8</td></tr>
+      <tr><td>Guardian</td><td class="num">8</td></tr>
+      <tr><td>Mangrove Boat</td><td class="num">8</td></tr>
+      <tr><td>Oak Boat</td><td class="num">8</td></tr>
+      <tr><td>Pale Oak Boat</td><td class="num">8</td></tr>
+      <tr><td>Spruce Boat</td><td class="num">8</td></tr>
+      <tr><td>Vindicator</td><td class="num">8</td></tr>
+      <tr><td>Armadillo</td><td class="num">10</td></tr>
+      <tr><td>Arrow</td><td class="num">10</td></tr>
+      <tr><td>Axolotl</td><td class="num">10</td></tr>
+      <tr><td>Ender Pearl</td><td class="num">10</td></tr>
+      <tr><td>Fireball</td><td class="num">10</td></tr>
+      <tr><td>Parrot</td><td class="num">10</td></tr>
+      <tr><td>Rabbit</td><td class="num">10</td></tr>
+      <tr><td>Silverfish</td><td class="num">10</td></tr>
+      <tr><td>Skeleton Horse</td><td class="num">10</td></tr>
+      <tr><td>Allay</td><td class="num">12</td></tr>
+      <tr><td>Bee</td><td class="num">12</td></tr>
+      <tr><td>Blaze</td><td class="num">12</td></tr>
+      <tr><td>Bogged</td><td class="num">12</td></tr>
+      <tr><td>Camel Husk</td><td class="num">12</td></tr>
+      <tr><td>Cave Spider</td><td class="num">12</td></tr>
+      <tr><td>Chest Minecart</td><td class="num">12</td></tr>
+      <tr><td>Glow Item Frame</td><td class="num">12</td></tr>
+      <tr><td>Horse</td><td class="num">12</td></tr>
+      <tr><td>Magma Cube</td><td class="num">12</td></tr>
+      <tr><td>Mooshroom</td><td class="num">12</td></tr>
+      <tr><td>Ocelot</td><td class="num">12</td></tr>
+      <tr><td>Phantom</td><td class="num">12</td></tr>
+      <tr><td>Piglin</td><td class="num">12</td></tr>
+      <tr><td>Piglin Brute</td><td class="num">12</td></tr>
+      <tr><td>Pillager</td><td class="num">12</td></tr>
+      <tr><td>Salmon</td><td class="num">12</td></tr>
+      <tr><td>Shulker</td><td class="num">12</td></tr>
+      <tr><td>Skeleton</td><td class="num">12</td></tr>
+      <tr><td>Slime</td><td class="num">12</td></tr>
+      <tr><td>Sniffer</td><td class="num">12</td></tr>
+      <tr><td>Spider</td><td class="num">12</td></tr>
+      <tr><td>Stray</td><td class="num">12</td></tr>
+      <tr><td>Strider</td><td class="num">12</td></tr>
+      <tr><td>Sulfur Cube</td><td class="num">12</td></tr>
+      <tr><td>Tadpole</td><td class="num">12</td></tr>
+      <tr><td>Turtle</td><td class="num">12</td></tr>
+      <tr><td>Vex</td><td class="num">12</td></tr>
+      <tr><td>Villager</td><td class="num">12</td></tr>
+      <tr><td>Witch</td><td class="num">12</td></tr>
+      <tr><td>Zoglin</td><td class="num">12</td></tr>
+      <tr><td>Zombie Villager</td><td class="num">12</td></tr>
+      <tr><td>Zombie</td><td class="num">14</td></tr>
+      <tr><td>Chicken</td><td class="num">15</td></tr>
+      <tr><td>Cod</td><td class="num">15</td></tr>
+      <tr><td>Cow</td><td class="num">15</td></tr>
+      <tr><td>Creeper</td><td class="num">15</td></tr>
+      <tr><td>Enderman</td><td class="num">15</td></tr>
+      <tr><td>Mule</td><td class="num">15</td></tr>
+      <tr><td>Wolf</td><td class="num">15</td></tr>
+      <tr><td>Zombified Piglin</td><td class="num">15</td></tr>
+      <tr><td>Hopper Minecart</td><td class="num">16</td></tr>
+      <tr><td>Pig</td><td class="num">17</td></tr>
+      <tr><td>Sheep</td><td class="num">17</td></tr>
+      <tr><td>Snow Golem</td><td class="num">18</td></tr>
+      <tr><td>Item Frame</td><td class="num">20</td></tr>
+      <tr><td>Mannequin</td><td class="num">30</td></tr>
+          <tr class="limit-empty" id="limitEmpty" hidden><td colspan="2">No entities match that search.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Unlimited entities</h3>
+    <p>The following are not capped by the individual entity limits above.</p>
+    <div class="chip-cloud">
+    <span class="chip">Acacia Boat</span>
+    <span class="chip">Acacia Chest Boat</span>
+    <span class="chip">Bamboo Chest Raft</span>
+    <span class="chip">Bamboo Raft</span>
+    <span class="chip">Birch Chest Boat</span>
+    <span class="chip">Breeze</span>
+    <span class="chip">Breeze Wind Charge</span>
+    <span class="chip">Cat</span>
+    <span class="chip">Cherry Chest Boat</span>
+    <span class="chip">Command Block Minecart</span>
+    <span class="chip">Dark Oak Chest Boat</span>
+    <span class="chip">Dragon Fireball</span>
+    <span class="chip">Egg</span>
+    <span class="chip">End Crystal</span>
+    <span class="chip">Experience Bottle</span>
+    <span class="chip">Experience Orb</span>
+    <span class="chip">Eye Of Ender</span>
+    <span class="chip">Falling Block</span>
+    <span class="chip">Firework Rocket</span>
+    <span class="chip">Fishing Bobber</span>
+    <span class="chip">Furnace Minecart</span>
+    <span class="chip">Item</span>
+    <span class="chip">Jungle Chest Boat</span>
+    <span class="chip">Lightning Bolt</span>
+    <span class="chip">Lingering Potion</span>
+    <span class="chip">Mangrove Chest Boat</span>
+    <span class="chip">Marker</span>
+    <span class="chip">Minecart</span>
+    <span class="chip">Oak Chest Boat</span>
+    <span class="chip">Ominous Item Spawner</span>
+    <span class="chip">Painting</span>
+    <span class="chip">Pale Oak Chest Boat</span>
+    <span class="chip">Player</span>
+    <span class="chip">Shulker Bullet</span>
+    <span class="chip">Small Fireball</span>
+    <span class="chip">Snowball</span>
+    <span class="chip">Spawner Minecart</span>
+    <span class="chip">Spectral Arrow</span>
+    <span class="chip">Splash Potion</span>
+    <span class="chip">Spruce Chest Boat</span>
+    <span class="chip">Tnt</span>
+    <span class="chip">Tnt Minecart</span>
+    <span class="chip">Trader Llama</span>
+    <span class="chip">Trident</span>
+    <span class="chip">Wandering Trader</span>
+    <span class="chip">Wind Charge</span>
+    <span class="chip">Wither Skull</span>
+    </div>
+
+    <div class="pagenav"><a class="pagenav-card prev" href="../gameplay/enchantments.html"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Enchantments</span></a><a class="pagenav-card next" href="../gameplay/tv.html"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Time &amp; Weather Voting</span></a></div>
   </main>
 </div>
 <div id="backdropSlot"></div>
 
+<script>
+(function(){
+  var input = document.getElementById('limitSearch');
+  var table = document.getElementById('limitTable');
+  var count = document.getElementById('limitCount');
+  var empty = document.getElementById('limitEmpty');
+  if(!input || !table) return;
+  var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr')).filter(function(row){ return row !== empty; });
+  var total = rows.length;
+  function apply(){
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function(row){
+      var match = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+      row.hidden = !match;
+      if(match) shown++;
+    });
+    empty.hidden = shown !== 0;
+    count.textContent = shown + ' of ' + total + (total === 1 ? ' entity' : ' entities');
+  }
+  input.addEventListener('input', apply);
+  apply();
+})();
+</script>
 </body>
 </html>
