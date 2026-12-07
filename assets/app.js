@@ -2,28 +2,13 @@
    Mokoko! Community Wiki — shared behaviour
    ============================================================================
 
-   CUSTOM FEATURES
+   THEME
    ----------------------------------------------------------------------------
-   Flip these switches to turn optional features on or off. Everything is
-   handled here, so no other files need to change.
-
-     holidayTheme      – adds "holiday" as the seasonal house theme (default)
-     holidayDecorations – gentle snowfall while the Holiday theme is active
-     halloweenTheme    – adds "halloween" as a fourth theme + theme-button cycle
-     spookyDecorations – cobwebs and bats while the Halloween theme is active
-     themeToast        – little confirmation toast when switching themes
+   The wiki uses one cohesive Holiday/Christmas theme. Snowfall is rendered
+   once on load and skipped automatically when the visitor prefers reduced
+   motion. There are no alternate themes or theme switcher.
    ========================================================================== */
-var FEATURES = {
-  holidayTheme: true,
-  holidayDecorations: true,
-  halloweenTheme: true,
-  spookyDecorations: true,
-  themeToast: true
-};
-
 (function(){
-  var root = document.documentElement;
-
   // Let each page start at its own top instead of briefly restoring the
   // previous document's scroll position. Hash links still resolve normally.
   if('scrollRestoration' in history){
@@ -33,131 +18,29 @@ var FEATURES = {
     try{ window.scrollTo(0, 0); }catch(e){}
   }
 
-  var THEMES = {
-    holiday:   { name: "Holiday",   meta: "#0F1A14" },
-    dark:      { name: "Dark",      meta: "#171310" },
-    light:     { name: "Light",     meta: "#F7F2E9" },
-    halloween: { name: "Halloween", meta: "#0D0814" }
-  };
-
-  var ICONS = {
-    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-    holiday: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/><path d="M12 6 9.5 3.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5M6 12 3.5 9.5M6 12l-2.5 2.5M18 12l2.5-2.5M18 12l2.5 2.5"/></svg>',
-    halloween: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.3C8 6.3 4.8 8.5 4.8 11.4s3.2 5.1 7.2 5.1 7.2-2.2 7.2-5.1S16 6.3 12 6.3Z"/><path d="M12 6.3V3.8"/><path d="M10.4 3.8c.9.2 1.5.7 1.8 1.4"/><path d="M8.8 10.8h.01M15.2 10.8h.01"/><path d="M9.2 13.8c.8.7 1.7 1 2.8 1s2-.3 2.8-1"/><path d="M8 7.1c-1.2.9-1.9 2.2-1.9 3.8s.7 2.9 1.9 3.8M16 7.1c1.2.9 1.9 2.2 1.9 3.8s-.7 2.9-1.9 3.8"/></svg>'
-  };
-
-  var BAT_SVG = '<svg viewBox="0 0 64 32" fill="currentColor" aria-hidden="true"><path d="M32 10.2c-1.8-3.4-5.4-6.1-9.3-6.5 2.5 2.4 3.1 5.5 2.2 8.5-4.6-3.5-10.7-4.3-15.7-2.2 4.6 1.4 7.7 4.9 8.7 9.5 3.2-.9 6.3-.4 8.9 1.4 1.9-2.2 3.6-3.6 5.2-4.2 1.6.6 3.3 2 5.2 4.2 2.6-1.8 5.7-2.3 8.9-1.4 1-4.6 4.1-8.1 8.7-9.5-5-2.1-11.1-1.3-15.7 2.2-.9-3-.3-6.1 2.2-8.5-3.9.4-7.5 3.1-9.3 6.5Z"/></svg>';
-
-  function cobweb(cls){
-    return '<svg class="web ' + cls + '" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">'
-      + '<path d="M0 0 150 34M0 0 126 86M0 0 82 128M0 0 36 144M0 0 6 150"/>'
-      + '<path d="M24 6Q17 17 6 24"/>'
-      + '<path d="M47 11Q35 34 12 47"/>'
-      + '<path d="M72 18Q54 55 19 72"/>'
-      + '<path d="M101 26Q75 78 27 103"/>'
-      + '<path d="M133 36Q97 105 38 135"/>'
-      + '</svg>';
+  function snowDisabled(){
+    try{ return localStorage.getItem('mokoko-snow') === 'off'; }catch(e){ return false; }
   }
 
-  var SPOOKY_HTML = cobweb("web-tl") + cobweb("web-tr")
-    + '<div class="bat bat-1">' + BAT_SVG + '</div>'
-    + '<div class="bat bat-2">' + BAT_SVG + '</div>'
-    + '<div class="bat bat-3">' + BAT_SVG + '</div>';
+  function setupSnowfall(){
+    if(prefersReducedMotion()) return;
+    if(document.getElementById('holidayDecor')) return;
 
-  function readStoredTheme(){
-    try{
-      var t = localStorage.getItem('mokoko-theme');
-      return (t === 'holiday' || t === 'dark' || t === 'light' || t === 'halloween') ? t : null;
-    }catch(e){ return null; }
-  }
+    if(snowDisabled()) document.body.classList.add('snow-off');
 
-  function storeTheme(theme){
-    try{ localStorage.setItem('mokoko-theme', theme); }catch(e){}
-  }
-
-  function themeOrder(){
-    var order = ['dark', 'light'];
-    if(FEATURES.halloweenTheme) order.push('halloween');
-    if(FEATURES.holidayTheme) order.unshift('holiday');
-    return order;
-  }
-
-  function isThemeAvailable(theme){
-    if(!THEMES[theme]) return false;
-    if(theme === 'halloween') return FEATURES.halloweenTheme;
-    if(theme === 'holiday') return FEATURES.holidayTheme;
-    return true;
-  }
-
-  function currentTheme(){
-    var attr = root.getAttribute('data-theme');
-    if(isThemeAvailable(attr)) return attr;
-    var stored = readStoredTheme();
-    if(isThemeAvailable(stored)) return stored;
-    return FEATURES.holidayTheme ? 'holiday' : 'dark';
-  }
-
-  function syncThemeColor(theme){
-    var meta = document.getElementById('themeColorMeta');
-    if(meta) meta.setAttribute('content', (THEMES[theme] || THEMES.dark).meta);
-  }
-
-  function updateThemeButton(theme){
-    var btn = document.getElementById('themeBtn');
-    if(!btn) return;
-    var order = themeOrder();
-    var idx = order.indexOf(theme);
-    var next = order[(idx + 1) % order.length];
-    btn.innerHTML = ICONS[theme] || ICONS.light;
-    btn.classList.toggle('theme-halloween', theme === 'halloween');
-    btn.classList.toggle('theme-holiday', theme === 'holiday');
-    btn.setAttribute('aria-label', 'Theme: ' + THEMES[theme].name + '. Click for ' + THEMES[next].name + '.');
-    btn.title = 'Theme: ' + THEMES[theme].name + ' — click for ' + THEMES[next].name;
-  }
-
-  function syncSpookyDecor(theme){
-    var decor = document.getElementById('spookyDecor');
-    var show = FEATURES.halloweenTheme && FEATURES.spookyDecorations && theme === 'halloween';
-
-    if(!show){
-      if(decor) decor.remove();
-      return;
-    }
-    if(decor) return;
-
-    decor = document.createElement('div');
-    decor.id = 'spookyDecor';
-    decor.className = 'spooky-decor';
-    decor.setAttribute('aria-hidden', 'true');
-    decor.innerHTML = SPOOKY_HTML;
-    document.body.appendChild(decor);
-  }
-
-  function syncHolidayDecor(theme){
-    var decor = document.getElementById('holidayDecor');
-    var show = FEATURES.holidayTheme && FEATURES.holidayDecorations
-      && theme === 'holiday' && !prefersReducedMotion();
-
-    if(!show){
-      if(decor) decor.remove();
-      return;
-    }
-    if(decor) return;
-
-    decor = document.createElement('div');
+    var decor = document.createElement('div');
     decor.id = 'holidayDecor';
     decor.className = 'holiday-decor';
     decor.setAttribute('aria-hidden', 'true');
 
     var flakes = '';
-    for(var i = 0; i < 26; i++){
+    for(var i = 0; i < 34; i++){
       var left = Math.round(Math.random() * 100);
-      var size = (Math.random() * 4 + 3).toFixed(1);
-      var duration = (Math.random() * 12 + 14).toFixed(1);
+      var size = (Math.random() * 4 + 2.5).toFixed(1);
+      var duration = (Math.random() * 14 + 14).toFixed(1);
       var delay = (-Math.random() * duration).toFixed(1);
-      var drift = Math.round(Math.random() * 120 - 60);
-      var opacity = (Math.random() * 0.45 + 0.35).toFixed(2);
+      var drift = Math.round(Math.random() * 140 - 70);
+      var opacity = (Math.random() * 0.45 + 0.32).toFixed(2);
       flakes += '<span class="flake" style="left:' + left
         + '%;width:' + size + 'px;height:' + size + 'px;--fall-dur:' + duration
         + 's;--fall-delay:' + delay + 's;--fall-drift:' + drift
@@ -167,41 +50,32 @@ var FEATURES = {
     document.body.appendChild(decor);
   }
 
-  function showThemeToast(theme){
-    if(!FEATURES.themeToast) return;
-
-    var el = document.getElementById('themeToast');
-    if(!el){
-      el = document.createElement('div');
-      el.id = 'themeToast';
-      el.className = 'theme-toast';
-      el.setAttribute('role', 'status');
-      el.setAttribute('aria-live', 'polite');
-      document.body.appendChild(el);
+  function setupSnowToggle(){
+    var btn = document.getElementById('snowBtn');
+    if(!btn) return;
+    if(!document.getElementById('holidayDecor')){
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Snowfall disabled');
+      btn.title = 'Snowfall disabled';
+      btn.disabled = true;
+      return;
     }
 
-    el.textContent = theme === 'halloween'
-      ? 'Happy Halloween! 🎃'
-      : theme === 'holiday'
-        ? 'Happy Holidays! ❄️'
-        : THEMES[theme].name + ' mode';
+    function paint(off){
+      btn.setAttribute('aria-pressed', off ? 'false' : 'true');
+      btn.setAttribute('aria-label', off ? 'Enable snowfall' : 'Disable snowfall');
+      btn.title = off ? 'Enable snowfall' : 'Disable snowfall';
+    }
 
-    el.classList.add('show');
-    clearTimeout(el._hideTimer);
-    el._hideTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
-  }
+    var off = document.body.classList.contains('snow-off');
+    paint(off);
 
-  function applyTheme(theme, opts){
-    opts = opts || {};
-    if(!isThemeAvailable(theme)) theme = FEATURES.holidayTheme ? 'holiday' : 'dark';
-
-    root.setAttribute('data-theme', theme);
-    if(opts.persist !== false) storeTheme(theme);
-
-    syncThemeColor(theme);
-    updateThemeButton(theme);
-    syncSpookyDecor(theme);
-    syncHolidayDecor(theme);
+    btn.addEventListener('click', function(){
+      off = !document.body.classList.contains('snow-off');
+      document.body.classList.toggle('snow-off', off);
+      paint(off);
+      try{ localStorage.setItem('mokoko-snow', off ? 'off' : 'on'); }catch(e){}
+    });
   }
 
   function prefersReducedMotion(){
@@ -292,77 +166,8 @@ var FEATURES = {
     window.setTimeout(function(){ finish(true); }, 6500);
   }
 
-  function pulseThemeButton(){
-    if(prefersReducedMotion()) return;
-    var btn = document.getElementById('themeBtn');
-    if(!btn) return;
-    btn.classList.remove('theme-pop');
-    void btn.offsetWidth;
-    btn.classList.add('theme-pop');
-    setTimeout(function(){ btn.classList.remove('theme-pop'); }, 650);
-  }
-
-  function cycleTheme(){
-    var order = themeOrder();
-    var current = currentTheme();
-    var idx = order.indexOf(current);
-    var next = idx < 0 ? order[0] : order[(idx + 1) % order.length];
-
-    if(document.startViewTransition && !prefersReducedMotion()){
-      var btn = document.getElementById('themeBtn');
-      var rect = btn ? btn.getBoundingClientRect() : null;
-      var x = rect ? rect.left + rect.width / 2 : window.innerWidth - 32;
-      var y = rect ? rect.top + rect.height / 2 : 32;
-      root.style.setProperty('--theme-x', Math.round(x) + 'px');
-      root.style.setProperty('--theme-y', Math.round(y) + 'px');
-
-      var transition;
-      try{
-        transition = document.startViewTransition(function(){ applyTheme(next); });
-      }catch(e){
-        applyTheme(next);
-        pulseThemeButton();
-        showThemeToast(next);
-        return;
-      }
-
-      // Pop the new icon and show the toast after the reveal so neither is
-      // captured in the transition snapshot.
-      if(transition && transition.finished){
-        transition.finished.then(function(){
-          pulseThemeButton();
-          showThemeToast(next);
-        }, function(){
-          pulseThemeButton();
-          showThemeToast(next);
-        });
-      }else{
-        applyTheme(next);
-        pulseThemeButton();
-        showThemeToast(next);
-      }
-    }else{
-      applyTheme(next);
-      pulseThemeButton();
-      showThemeToast(next);
-    }
-  }
-
-  // ---- Theme bootstrap ------------------------------------------------------
-  // If a seasonal theme is turned off in code, don't leave a stale preference
-  // behind in the visitor's browser.
-  var stored = readStoredTheme();
-  if((stored === 'halloween' && !FEATURES.halloweenTheme)
-    || (stored === 'holiday' && !FEATURES.holidayTheme)){
-    try{ localStorage.removeItem('mokoko-theme'); }catch(e){}
-    stored = null;
-  }
-  // Holiday is the seasonal house style. Visitors can still cycle to Dark,
-  // Light or Halloween; an explicit choice is remembered in localStorage.
-  applyTheme(stored || (FEATURES.holidayTheme ? 'holiday' : 'dark'), { persist: false });
-
-  var themeBtn = document.getElementById('themeBtn');
-  if(themeBtn) themeBtn.addEventListener('click', cycleTheme);
+  setupSnowfall();
+  setupSnowToggle();
 
   setupPageLoader();
 
@@ -857,12 +662,8 @@ var FEATURES = {
     });
   }
 
-  // Handy for tweaking the custom theme live from the browser console:
-  //   MOKOKO_WIKI.applyTheme('halloween')
+  // Small helper used by the content reveal system and page scripts.
   window.MOKOKO_WIKI = {
-    features: FEATURES,
-    applyTheme: applyTheme,
-    themes: THEMES,
     revealAll: function(){ if(revealAll) revealAll(); }
   };
 })();
