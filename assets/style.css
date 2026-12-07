@@ -41,6 +41,7 @@
   --ring: rgba(246,198,103,.42);
   --topbar-bg: rgba(4,16,26,.76);
   --logo-filter: none;
+  --snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V11C6 7 18 7 24 11C30 15 42 15 48 11C54 7 66 7 72 11C78 15 90 15 96 11C102 7 114 7 120 11C126 15 138 15 144 11C150 7 162 7 168 11C174 15 186 15 192 11C198 7 210 7 216 11C222 15 234 15 240 11V16Z' fill='%23eaf8ff' fill-opacity='.92'/%3E%3C/svg%3E");
 
   --radius-sm: 8px;
   --radius: 12px;
@@ -462,27 +463,6 @@ body.home .searchwrap{ display: none; }
 }
 
 .icon-btn:active{ transform: scale(.94); }
-
-.icon-btn.holiday-snow-btn{
-  color: var(--ice);
-  border-color: rgba(169,216,255,.30);
-  background: rgba(169,216,255,.10);
-}
-
-.icon-btn.holiday-snow-btn:hover{
-  color: #ffffff;
-  border-color: rgba(169,216,255,.48);
-  background: rgba(169,216,255,.19);
-}
-
-.icon-btn.holiday-snow-btn svg{ transition: transform .5s cubic-bezier(.22,1,.36,1); }
-.icon-btn.holiday-snow-btn:hover svg{ transform: rotate(45deg) scale(1.06); }
-.icon-btn.holiday-snow-btn[aria-pressed="false"]{
-  color: var(--muted-2);
-  border-color: var(--border);
-  background: transparent;
-  opacity: .7;
-}
 
 .menu-btn{ display: none; }
 
@@ -908,6 +888,40 @@ td:first-child{ color: var(--text); }
 tr:last-child td{ border-bottom: 0; }
 
 tbody tr:hover td{ background: rgba(255,255,255,.02); }
+
+.enchant-tools{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
+}
+
+.enchant-hint{
+  margin: 0;
+  color: var(--muted-2);
+  font-size: .84rem;
+}
+
+.enchant-count{
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-2);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.filter-empty td{
+  padding: 26px 16px;
+  color: var(--muted);
+  text-align: center;
+}
 
 /* ------------------------------------------------------------ Callouts */
 .callout{
@@ -2213,6 +2227,7 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
 
 .holiday-decor .flake{
@@ -2222,6 +2237,8 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
   background: #fff9e8;
   box-shadow: 0 0 6px rgba(255,249,232,.65);
   animation: holidayFall var(--fall-dur, 20s) linear var(--fall-delay, 0s) infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 @keyframes holidayFall{
@@ -2229,7 +2246,56 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
   100%{ transform: translate3d(var(--fall-drift, 0px), 115vh, 0); }
 }
 
-.snow-off .holiday-decor{ display: none; }
+/* Snow settles on the top edge of cards, callouts and panels. */
+.card,
+.callout,
+.home-pop,
+.festive-banner,
+.rank-step,
+.stats-strip .stat,
+.pagenav-card,
+.faq-item{
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(234,248,255,.10);
+}
+
+.card::before,
+.callout::before,
+.home-card::before,
+.home-pop::before,
+.server-panel::before,
+.festive-banner::before,
+.rank-step::before,
+.stats-strip .stat::before,
+.pagenav-card::before,
+.faq-item::before{
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -7px;
+  height: 14px;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--snow-cap) no-repeat center bottom / 100% 14px;
+  opacity: .9;
+  filter: drop-shadow(0 1px 1px rgba(4,16,26,.35));
+}
+
+.rank-card::after{
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--snow-cap) no-repeat center top / 100% 12px;
+  opacity: .55;
+}
+
+.table-wrap{
+  box-shadow: inset 0 1px 0 rgba(234,248,255,.14);
+}
 
 /* ---------------------------------------------------- Holiday content */
 .festive-banner{

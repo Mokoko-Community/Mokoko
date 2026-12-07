@@ -69,9 +69,6 @@
     + '  </div>'
     + '  <div class="topbar-right">'
     + '    <a class="icon-btn" href="' + DISCORD_URL + '" target="_blank" rel="noopener" aria-label="Join the Mokoko Discord" title="Join the Discord">' + DISCORD_ICON + '</a>'
-    + '    <button class="icon-btn holiday-snow-btn" id="snowBtn" type="button" aria-label="Toggle snowfall" aria-pressed="true" title="Toggle snowfall">'
-    + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/><path d="M12 6 9.5 3.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5M6 12 3.5 9.5M6 12l-2.5 2.5M18 12l2.5-2.5M18 12l2.5 2.5"/></svg>'
-    + '    </button>'
     + '    <div class="menu-wrap">'
     + '      <button class="icon-btn menu-toggle" id="linksBtn" aria-label="More links" aria-haspopup="true" aria-expanded="false">'
     + '        ' + icon('<path d="M6 9l6 6 6-6"/>')

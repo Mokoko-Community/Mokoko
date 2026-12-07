@@ -18,64 +18,39 @@
     try{ window.scrollTo(0, 0); }catch(e){}
   }
 
-  function snowDisabled(){
-    try{ return localStorage.getItem('mokoko-snow') === 'off'; }catch(e){ return false; }
+  function flakeLayer(count, minSize, maxSize, minDur, maxDur, minOpacity, maxOpacity){
+    var out = '';
+    for(var i = 0; i < count; i++){
+      var left = Math.round(Math.random() * 100);
+      var size = (Math.random() * (maxSize - minSize) + minSize).toFixed(1);
+      var duration = (Math.random() * (maxDur - minDur) + minDur).toFixed(1);
+      var delay = (-Math.random() * duration).toFixed(1);
+      var drift = Math.round(Math.random() * 160 - 80);
+      var opacity = (Math.random() * (maxOpacity - minOpacity) + minOpacity).toFixed(2);
+      out += '<span class="flake" style="left:' + left
+        + '%;width:' + size + 'px;height:' + size + 'px;--fall-dur:' + duration
+        + 's;--fall-delay:' + delay + 's;--fall-drift:' + drift
+        + 'px;opacity:' + opacity + '"></span>';
+    }
+    return out;
   }
 
   function setupSnowfall(){
     if(prefersReducedMotion()) return;
     if(document.getElementById('holidayDecor')) return;
 
-    if(snowDisabled()) document.body.classList.add('snow-off');
-
     var decor = document.createElement('div');
     decor.id = 'holidayDecor';
     decor.className = 'holiday-decor';
     decor.setAttribute('aria-hidden', 'true');
 
-    var flakes = '';
-    for(var i = 0; i < 34; i++){
-      var left = Math.round(Math.random() * 100);
-      var size = (Math.random() * 4 + 2.5).toFixed(1);
-      var duration = (Math.random() * 14 + 14).toFixed(1);
-      var delay = (-Math.random() * duration).toFixed(1);
-      var drift = Math.round(Math.random() * 140 - 70);
-      var opacity = (Math.random() * 0.45 + 0.32).toFixed(2);
-      flakes += '<span class="flake" style="left:' + left
-        + '%;width:' + size + 'px;height:' + size + 'px;--fall-dur:' + duration
-        + 's;--fall-delay:' + delay + 's;--fall-drift:' + drift
-        + 'px;opacity:' + opacity + '"></span>';
-    }
-    decor.innerHTML = flakes;
+    // Two layers give the snowfall depth: fine distant flakes and larger,
+    // faster flakes closer to the viewer.
+    decor.innerHTML =
+      flakeLayer(34, 1.4, 3.0, 18, 30, .22, .52)
+      + flakeLayer(24, 3.0, 6.2, 10, 20, .48, .9);
+
     document.body.appendChild(decor);
-  }
-
-  function setupSnowToggle(){
-    var btn = document.getElementById('snowBtn');
-    if(!btn) return;
-    if(!document.getElementById('holidayDecor')){
-      btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('aria-label', 'Snowfall disabled');
-      btn.title = 'Snowfall disabled';
-      btn.disabled = true;
-      return;
-    }
-
-    function paint(off){
-      btn.setAttribute('aria-pressed', off ? 'false' : 'true');
-      btn.setAttribute('aria-label', off ? 'Enable snowfall' : 'Disable snowfall');
-      btn.title = off ? 'Enable snowfall' : 'Disable snowfall';
-    }
-
-    var off = document.body.classList.contains('snow-off');
-    paint(off);
-
-    btn.addEventListener('click', function(){
-      off = !document.body.classList.contains('snow-off');
-      document.body.classList.toggle('snow-off', off);
-      paint(off);
-      try{ localStorage.setItem('mokoko-snow', off ? 'off' : 'on'); }catch(e){}
-    });
   }
 
   function prefersReducedMotion(){
@@ -167,7 +142,6 @@
   }
 
   setupSnowfall();
-  setupSnowToggle();
 
   setupPageLoader();
 
@@ -592,8 +566,56 @@
     document.fonts.ready.then(syncScrollableTables);
   }
 
+  // ---- Enchantment table filter --------------------------------------------
+  // Large data tables can opt in with [data-filter-table]. The shared topbar
+  // search then filters rows instead of only highlighting text.
+  function setupTableFilter(){
+    var table = document.querySelector('table[data-filter-table]');
+    if(!table) return null;
+
+    var rows = Array.prototype.slice.call(table.querySelectorAll('tr')).filter(function(row){
+      return row.querySelector('td');
+    });
+    var total = rows.length;
+    var headerRow = table.querySelector('tr');
+    var colCount = headerRow ? headerRow.cells.length : 4;
+    var count = document.querySelector('[data-filter-count]');
+    var body = table.tBodies[0] || table;
+
+    var empty = document.createElement('tr');
+    empty.className = 'filter-empty';
+    var emptyCell = document.createElement('td');
+    emptyCell.colSpan = colCount;
+    empty.appendChild(emptyCell);
+    empty.hidden = true;
+    body.appendChild(empty);
+
+    var timer;
+    function run(value){
+      var q = (value || '').trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function(row){
+        var match = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+        row.hidden = !match;
+        if(match) shown++;
+      });
+      empty.hidden = shown !== 0;
+      if(q) emptyCell.textContent = 'No enchantments match \u201c' + value.trim() + '\u201d.';
+      if(count) count.textContent = q
+        ? shown + ' of ' + total + ' enchantments'
+        : total + ' enchantments';
+    }
+
+    run('');
+    return function(value){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ run(value); }, 70);
+    };
+  }
+
   // ---- In-page search: filter/highlight this page's content only ------------
   var searchInput = document.getElementById('searchInput');
+  var tableFilter = setupTableFilter();
   var allMarks = [];
 
   function clearMarks(){
@@ -645,8 +667,21 @@
     searchInput.addEventListener('input', function(){
       clearTimeout(debounceT);
       var v = searchInput.value;
+      if(tableFilter){
+        tableFilter(v);
+        return;
+      }
       debounceT = setTimeout(function(){ doSearch(v); }, 250);
     });
+    if(tableFilter){
+      searchInput.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && searchInput.value){
+          searchInput.value = '';
+          tableFilter('');
+          searchInput.blur();
+        }
+      });
+    }
     document.addEventListener('keydown', function(e){
       var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
       if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
